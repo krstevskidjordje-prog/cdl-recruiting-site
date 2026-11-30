@@ -1,0 +1,16 @@
+<%- include('partials/head', { noindex: true }) %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="ty dot-grid">
+    <div class="container container--narrow">
+      <div class="ty__icon" style="background:var(--accent-soft);color:var(--accent)"><%- icon('route') %></div>
+      <h1><%= locals.errorMessage ? 'Something went wrong' : 'Wrong exit.' %></h1>
+      <p class="lead" style="margin:0 auto 28px"><%= locals.errorMessage || "We couldn't find that page. It may have moved, or the job may have been filled." %></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn--primary" href="/jobs">Browse open jobs <%- icon('arrow-right') %></a>
+        <a class="btn" href="/">Go home</a>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<section class="section section--sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2><%= locals.heading || 'Your next truck job is one form away.' %></h2>
+        <p><%= locals.text || 'Answer a few quick questions and a recruiter will call you with jobs that match your pay, route and home-time goals.' %></p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--light btn--lg" href="/apply">Apply in 60 seconds <%- icon('arrow-right') %></a>
+        <a class="btn btn--outline-light btn--lg" href="<%= config.phoneHref %>"><%- icon('phone') %> <%= config.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+<%- include('_top') %>
+<% const p = post; %>
+<div class="admin-top"><h1><%= p.id ? 'Edit post' : 'New post' %></h1><div class="actions"><a class="btn" href="/admin/posts"><%- icon('arrow-left') %> All posts</a></div></div>
+<form class="admin-form" method="post" action="/admin/posts<%= p.id ? '/' + p.id : '' %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div>
+    <div class="card">
+      <div class="field"><label for="title">Title</label><input id="title" name="title" type="text" required value="<%= p.title || '' %>" placeholder="e.g. 7 Questions to Ask Before Signing a Lease Purchase"></div>
+      <div class="field"><label for="excerpt">Excerpt (shown on cards)</label><textarea id="excerpt" name="excerpt" rows="2"><%= p.excerpt || '' %></textarea></div>
+      <div class="field"><label for="body">Body (Markdown: ## Heading, **bold**, - list, [link](https://…))</label><textarea class="tall" id="body" name="body"><%= p.body || '' %></textarea></div>
+    </div>
+    <div class="card">
+      <h2>SEO</h2>
+      <div class="field"><label for="meta_title">SEO title <span class="hint">(optional, ≤ 60 chars)</span></label><input id="meta_title" name="meta_title" type="text" maxlength="70" value="<%= p.meta_title || '' %>"></div>
+      <div class="field"><label for="meta_description">Meta description <span class="hint">(≤ 160 chars, include your main keyword)</span></label><textarea id="meta_description" name="meta_description" rows="2" maxlength="170"><%= p.meta_description || '' %></textarea></div>
+      <div class="field"><label for="slug">URL slug</label><input id="slug" name="slug" type="text" value="<%= p.slug || '' %>" placeholder="auto from title"></div>
+    </div>
+  </div>
+  <div class="card" style="position:sticky;top:24px">
+    <h2>Publish</h2>
+    <div class="field"><label class="switch">Published <input type="checkbox" name="published" value="1" <%= p.published ? 'checked' : '' %>></label></div>
+    <div class="field"><label for="published_at">Publish date</label><input id="published_at" name="published_at" type="date" value="<%= p.published_at || '' %>"></div>
+    <div class="field"><label for="category">Category</label><input id="category" name="category" type="text" list="cats" value="<%= p.category || '' %>"><datalist id="cats"><option>Driver Tips</option><option>Career Paths</option><option>SAP &amp; Compliance</option><option>Pay &amp; Benefits</option><option>Industry News</option></datalist></div>
+    <div class="field"><label for="author">Author</label><input id="author" name="author" type="text" value="<%= p.author || '' %>"></div>
+    <div class="field"><label for="cover">Cover image</label>
+      <% if (p.cover_image) { %><img class="preview-media" src="<%= p.cover_image %>" alt=""><label class="check"><input type="checkbox" name="remove_cover" value="1"> Remove current image</label><% } %>
+      <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="hint">1600×900 recommended</span></div>
+    <button class="btn btn--primary btn--lg btn--block" type="submit">Save post</button>
+  </div>
+</form>
+<%- include('_bottom') %>

@@ -1,0 +1,36 @@
+<%- include('partials/head', { noindex: true }) %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="ty dot-grid">
+    <div class="container container--narrow">
+      <div class="ty__icon"><%- icon('check') %></div>
+      <% if (isCompany) { %>
+        <h1>Thanks! We'll be in touch.</h1>
+        <p class="lead" style="margin:0 auto">An account manager will reach out within one business day to learn about your hiring needs.</p>
+      <% } else { %>
+        <h1>You're in. A recruiter will call you soon.</h1>
+        <p class="lead" style="margin:0 auto">Keep your phone close. We usually reach out the same business day.</p>
+        <ol class="steps-mini" style="list-style:none;padding:0">
+          <li><b>1</b>We review your answers and shortlist matching carriers.</li>
+          <li><b>2</b>A recruiter calls or texts from <strong>&nbsp;<%= config.phone %></strong>.</li>
+          <li><b>3</b>You pick the offer that fits. We help with the rest.</li>
+        </ol>
+      <% } %>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+        <a class="btn btn--primary" href="/jobs">Browse open jobs <%- icon('arrow-right') %></a>
+        <a class="btn" href="/blog">Read the blog</a>
+      </div>
+      <p style="margin-top:32px;color:var(--muted)">Follow us for job alerts and driver stories</p>
+      <div style="display:flex;justify-content:center"><%- include('partials/social') %></div>
+    </div>
+  </section>
+</main>
+<% if (!isCompany) { const t = config.tracking; %>
+<script>
+  try { window.fbq && fbq('track', 'Lead'); } catch (e) {}
+  try { window.rdt && rdt('track', 'Lead'); } catch (e) {}
+  <% if (t.googleAdsSendTo) { %>try { window.gtag && gtag('event', 'conversion', { send_to: '<%= t.googleAdsSendTo %>' }); } catch (e) {}<% } %>
+  try { window.gtag && gtag('event', 'generate_lead'); } catch (e) {}
+</script>
+<% } %>
+<%- include('partials/footer') %>

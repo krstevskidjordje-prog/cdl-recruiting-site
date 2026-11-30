@@ -1,0 +1,8 @@
+<%# Placeholder for a photo or video. Params: label, kind ('photo'|'video'), cls %>
+<% const isVideo = locals.kind === 'video'; %>
+<div class="ph <%= isVideo ? 'ph--video' : '' %> <%= locals.cls || '' %>" role="img" aria-label="<%= isVideo ? 'Video' : 'Photo' %> placeholder: <%= label %>">
+  <div>
+    <% if (isVideo) { %><span class="ph__play"><%- icon('play') %></span><% } %>
+    <span class="ph__label"><%- icon(isVideo ? 'video' : 'image') %> <%= label %></span>
+  </div>
+</div>

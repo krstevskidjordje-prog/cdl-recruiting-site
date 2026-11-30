@@ -1,0 +1,22 @@
+<% const pay = formatPay(job); %>
+<article class="card card--hover job-card">
+  <div class="job-card__top">
+    <span class="badge <%= job.job_type === 'ltp' ? 'badge--amber' : 'badge--blue' %>"><%- icon(job.job_type === 'ltp' ? 'briefcase' : 'truck') %><%= job.job_type === 'ltp' ? 'Lease purchase' : 'Company · CPM' %></span>
+    <% if (job.sap_friendly) { %><span class="badge badge--green"><%- icon('refresh') %>SAP-friendly</span><% } %>
+  </div>
+  <div>
+    <h3><a href="/jobs/<%= job.slug %>"><%= job.title %></a></h3>
+    <div class="job-card__area"><%- icon('map-pin') %><%= job.hiring_area %></div>
+  </div>
+  <div class="job-pay">
+    <span class="job-pay__amount"><%= pay.amount %></span><span class="job-pay__unit"><%= pay.unit %></span>
+    <% if (job.pay_note) { %><span class="job-pay__note"><%= job.pay_note %></span><% } %>
+  </div>
+  <ul class="job-facts">
+    <li><%- icon('home') %><%= job.home_time %></li>
+    <li><%- icon('route') %><%= job.route_type %></li>
+    <li><%- icon('box') %><%= job.equipment %></li>
+    <li><%- icon('award') %><%= job.experience_min %></li>
+  </ul>
+  <div class="job-card__foot">View details &amp; apply <%- icon('arrow-right') %></div>
+</article>

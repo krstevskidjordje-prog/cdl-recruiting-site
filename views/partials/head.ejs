@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-palette="<%= palette %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= title || config.siteName %></title>
+<% if (description) { %><meta name="description" content="<%= description %>"><% } %>
+<link rel="canonical" href="<%= canonical %>">
+<meta name="theme-color" content="<%= palette === 'navy-orange' ? '#17365d' : '#0b1a33' %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= config.siteName %>">
+<meta property="og:title" content="<%= title || config.siteName %>">
+<% if (description) { %><meta property="og:description" content="<%= description %>"><% } %>
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= ogImage %>">
+<meta name="twitter:card" content="summary_large_image">
+<% if (locals.noindex) { %><meta name="robots" content="noindex"><% } %>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<%- include('tracking') %>
+<% if (jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script><% } %>
+</head>
+<body class="<%= locals.bodyClass || '' %>">
+<%- include('icons') %>
+<a class="skip-link" href="#main">Skip to content</a>

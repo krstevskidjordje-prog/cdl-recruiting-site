@@ -1,0 +1,62 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <%- include('partials/route-line', { style: 'width:900px;right:-200px;top:0' }) %>
+    <div class="container feature-split">
+      <div>
+        <span class="eyebrow">About us</span>
+        <h1>Recruiters who've been in the cab, or close to it.</h1>
+        <p class="lead">We started <%= config.siteName %> because drivers were tired of recruiters who overpromise and disappear. Our job is simple: match good drivers with good carriers, and tell the truth along the way.</p>
+      </div>
+      <div class="hero__media"><div class="hero__stripes stripes" aria-hidden="true"></div><%- include('partials/ph', { label: 'Team photo in front of trucks', cls: 'ph--wide' }) %></div>
+    </div>
+  </section>
+
+  <section class="section section--sm">
+    <div class="container"><div class="stats reveal"><% config.stats.forEach(s => { %><div class="stat"><div class="stat__value"><%= s.value %></div><div class="stat__label"><%= s.label %></div></div><% }) %></div></div>
+  </section>
+
+  <hr class="lane-divider">
+
+  <section class="section">
+    <div class="container feature-split">
+      <div><%- include('partials/ph', { label: 'Photo: recruiter on a call with a driver', cls: 'ph--portrait' }) %></div>
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Built around the driver's side of the deal</h2>
+        <div class="prose">
+          <p>[Placeholder: your founding story. Who started the company, why, and what you saw wrong with how drivers were being recruited.]</p>
+          <p>Today we work with carriers across the country, from regional fleets to national OTR carriers, filling company and lease-purchase seats with drivers who fit. Every job we send has been vetted for real pay, real miles and real home time.</p>
+          <p>Carriers pay us when a driver is hired, so our service is always free for drivers. And because we only get paid when placements last, we care that the fit is right, not just fast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint-blue">
+    <div class="container">
+      <div class="section-head section-head--center"><span class="eyebrow">What we stand for</span><h2>How we work</h2></div>
+      <div class="grid grid-4">
+        <div class="card value-card reveal"><span class="icon-tile"><%- icon('eye') %></span><h3>Transparency</h3><p>Real pay numbers, real home time and lease terms up front. No bait and switch.</p></div>
+        <div class="card value-card reveal"><span class="icon-tile"><%- icon('truck') %></span><h3>Driver first</h3><p>We match you on what you want, not on which seat we need to fill this week.</p></div>
+        <div class="card value-card reveal"><span class="icon-tile"><%- icon('zap') %></span><h3>Speed</h3><p>Most drivers hear from a recruiter the same business day they apply.</p></div>
+        <div class="card value-card reveal"><span class="icon-tile"><%- icon('handshake') %></span><h3>Second chances</h3><p>SAP-completed drivers deserve a fair shot. We work with carriers who agree.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center"><span class="eyebrow">The team</span><h2>The people answering your call</h2></div>
+      <div class="grid grid-4">
+        <% [['Team Member','Founder & CEO'],['Team Member','Head of Recruiting'],['Team Member','Senior Driver Recruiter'],['Team Member','Carrier Partnerships']].forEach(([n, r]) => { %>
+        <div class="card team-card reveal"><%- include('partials/ph', { label: 'Headshot', cls: 'ph--sq' }) %><div class="team-card__body"><strong><%= n %></strong><span><%= r %></span></div></div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta-band', { heading: 'Ready to see what we can find for you?' }) %>
+</main>
+<%- include('partials/footer') %>

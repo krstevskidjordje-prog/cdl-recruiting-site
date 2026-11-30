@@ -1,0 +1,73 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const e = errors || {}; const v = values || {};
+   const err = (k) => e[k] ? `<span class="field-error">${e[k]}</span>` : '';
+   const cls = (k) => 'field' + (e[k] ? ' has-error' : ''); %>
+<main id="main">
+  <section class="page-hero band-dark on-dark">
+    <div class="container lp-grid">
+      <div>
+        <span class="eyebrow">For carriers</span>
+        <h1 style="max-width:16ch">Qualified CDL&#8209;A drivers, in your seats faster.</h1>
+        <p class="lead">We source, pre-screen and deliver company and lease-purchase drivers that match your exact hiring criteria, so your team spends time hiring instead of chasing leads.</p>
+        <ul class="check-list" style="margin:28px 0;color:var(--on-navy)">
+          <li><%- icon('check') %>Nationwide reach through paid social, referrals and our driver network</li>
+          <li><%- icon('check') %>Screened for experience, home location, record and SAP status</li>
+          <li><%- icon('check') %>Dedicated account manager with weekly pipeline reporting</li>
+        </ul>
+        <div class="stats" style="grid-template-columns:repeat(2,1fr);max-width:460px"><% config.stats.slice(0, 2).forEach(s => { %><div class="stat"><div class="stat__value"><%= s.value %></div><div class="stat__label"><%= s.label %></div></div><% }) %></div>
+      </div>
+      <form class="form-card" action="/companies" method="post" novalidate id="hire">
+        <div class="form-card__head"><h2>Tell us what you need</h2><p>We'll reply within one business day.</p></div>
+        <% if (Object.keys(e).length) { %><div class="form-alert" role="alert">Please fix the highlighted fields below.</div><% } %>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="<%= cls('company') %>"><label for="company">Company name</label><input id="company" name="company" type="text" required autocomplete="organization" value="<%= v.company || '' %>"><%- err('company') %></div>
+        <div class="<%= cls('contact_name') %>"><label for="contact_name">Your name</label><input id="contact_name" name="contact_name" type="text" required autocomplete="name" value="<%= v.contact_name || '' %>"><%- err('contact_name') %></div>
+        <div class="field-row">
+          <div class="<%= cls('email') %>"><label for="c_email">Work email</label><input id="c_email" name="email" type="email" required autocomplete="email" value="<%= v.email || '' %>"><%- err('email') %></div>
+          <div class="<%= cls('phone') %>"><label for="c_phone">Phone</label><input id="c_phone" name="phone" type="tel" required autocomplete="tel-national" value="<%= v.phone || '' %>" data-phone><%- err('phone') %></div>
+        </div>
+        <div class="field"><label for="service">Service needed</label><select id="service" name="service"><option value="">Select…</option><% SERVICES.forEach(o => { %><option <%= v.service === o ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+        <div class="field">
+          <span class="label">Drivers needed</span>
+          <div class="choices choices--pill"><% DRIVERS_NEEDED.forEach(d => { %><label class="choice"><input type="radio" name="drivers_needed" value="<%= d %>" <%= v.drivers_needed === d ? 'checked' : '' %>><span><%= d %></span></label><% }) %></div>
+        </div>
+        <div class="field"><label for="message">Anything else? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="message" name="message" rows="3" placeholder="Lanes, equipment, pay, home time, start date…"><%= v.message || '' %></textarea></div>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">Request drivers <%- icon('arrow-right') %></button>
+        <p class="form-note"><%- icon('lock') %> We never share your information.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--sm" style="padding-bottom:0">
+    <div class="container"><%- include('partials/logo-row', { label: 'Trusted by carriers like' }) %></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center"><span class="eyebrow">What we do</span><h2>Your recruiting team, extended</h2></div>
+      <div class="grid grid-3">
+        <div class="card card--hover reveal"><span class="icon-tile"><%- icon('target') %></span><h3>Targeted sourcing</h3><p style="color:var(--muted);margin:0">Paid social campaigns and a growing driver network aimed at your hiring area and freight type.</p></div>
+        <div class="card card--hover reveal"><span class="icon-tile"><%- icon('shield') %></span><h3>Pre-screening</h3><p style="color:var(--muted);margin:0">Every driver is screened against your criteria before they reach you: experience, location, record, SAP status.</p></div>
+        <div class="card card--hover reveal"><span class="icon-tile"><%- icon('handshake') %></span><h3>Hand-off &amp; follow-through</h3><p style="color:var(--muted);margin:0">We warm up every candidate, hand them off ready to talk, and follow up through orientation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" style="padding-top:clamp(48px,6vw,72px)">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Driver types</span><h2>Positions we recruit for</h2><p class="lead">From local delivery to long-haul OTR, every driver is pre-screened against your requirements before you talk to them.</p></div>
+      <ul class="positions"><% POSITIONS.forEach(p => { %><li><%= p %></li><% }) %></ul>
+    </div>
+  </section>
+
+  <% if (testimonials.length) { %>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--center"><span class="eyebrow">Carrier feedback</span><h2>What fleets say</h2></div>
+      <div class="grid grid-2"><% testimonials.forEach(item => { %><%- include('partials/testimonial-card', { item }) %><% }) %></div>
+    </div>
+  </section>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

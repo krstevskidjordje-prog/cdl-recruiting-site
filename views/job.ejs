@@ -1,0 +1,61 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const pay = formatPay(job); %>
+<main id="main">
+  <section class="page-hero dot-grid" style="padding-bottom:16px">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><%- icon('chevron-right') %><a href="/jobs">Jobs</a><%- icon('chevron-right') %><span><%= job.title %></span></nav>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+        <span class="badge <%= job.job_type === 'ltp' ? 'badge--amber' : 'badge--blue' %>"><%- icon(job.job_type === 'ltp' ? 'briefcase' : 'truck') %><%= job.job_type === 'ltp' ? 'Lease purchase' : 'Company driver · CPM' %></span>
+        <% if (job.sap_friendly) { %><span class="badge badge--green"><%- icon('refresh') %>SAP-friendly</span><% } %>
+      </div>
+      <h1 style="max-width:22ch"><%= job.title %></h1>
+      <p class="lead" style="display:flex;align-items:center;gap:8px"><%- icon('map-pin') %> <%= job.hiring_area === 'Nationwide' ? 'Hiring nationwide' : 'Hiring in ' + job.hiring_area %></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="container job-layout">
+      <div>
+        <div class="fact-grid">
+          <div class="fact"><div class="fact__label"><%- icon('dollar') %>Pay</div><div class="fact__value"><%= pay.amount %> <%= pay.unit %></div></div>
+          <div class="fact"><div class="fact__label"><%- icon('home') %>Home time</div><div class="fact__value"><%= job.home_time %></div></div>
+          <div class="fact"><div class="fact__label"><%- icon('route') %>Route</div><div class="fact__value"><%= job.route_type %></div></div>
+          <div class="fact"><div class="fact__label"><%- icon('box') %>Equipment</div><div class="fact__value"><%= job.equipment %></div></div>
+          <div class="fact"><div class="fact__label"><%- icon('award') %>Experience</div><div class="fact__value"><%= job.experience_min %></div></div>
+          <div class="fact"><div class="fact__label"><%- icon('gauge') %>Est. weekly</div><div class="fact__value"><%= job.pay_note || 'Ask a recruiter' %></div></div>
+        </div>
+
+        <div class="job-section prose"><%- md(job.description) %></div>
+
+        <% if (lines(job.highlights).length) { %>
+        <div class="job-section">
+          <h2>What you get</h2>
+          <ul class="check-list"><% lines(job.highlights).forEach(l => { %><li><%- icon('check') %><span><%= l %></span></li><% }) %></ul>
+        </div>
+        <% } %>
+        <% if (lines(job.requirements).length) { %>
+        <div class="job-section">
+          <h2>Requirements</h2>
+          <ul class="check-list"><% lines(job.requirements).forEach(l => { %><li><%- icon('check-circle') %><span><%= l %></span></li><% }) %></ul>
+        </div>
+        <% } %>
+        <p style="color:var(--muted);font-size:14px">Pay ranges are estimates provided by the carrier and vary with experience, miles and lane.</p>
+      </div>
+
+      <aside class="job-aside">
+        <%- include('partials/apply-form', { values, errors, heading: 'Apply for this job', subheading: 'Takes about 60 seconds. A recruiter will call you with details.' }) %>
+      </aside>
+    </div>
+  </section>
+
+  <% if (related.length) { %>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--split"><div><span class="eyebrow">Similar jobs</span><h2>You might also like</h2></div><a class="btn" href="/jobs">All jobs <%- icon('arrow-right') %></a></div>
+      <div class="grid grid-3"><% related.forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %></div>
+    </div>
+  </section>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

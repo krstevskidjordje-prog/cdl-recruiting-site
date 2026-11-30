@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <article>
+    <header class="article-head dot-grid">
+      <div class="container container--narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><%- icon('chevron-right') %><a href="/blog">Blog</a><%- icon('chevron-right') %><a href="/blog?category=<%= encodeURIComponent(post.category) %>"><%= post.category %></a></nav>
+        <h1><%= post.title %></h1>
+        <p class="lead"><%= post.excerpt %></p>
+        <div class="post-meta" style="margin-top:20px"><span>By <%= post.author || config.siteName %></span><span class="dot"></span><span><%= formatDate(post.published_at) %></span><span class="dot"></span><span><%= readingTime(post.body) %> min read</span></div>
+      </div>
+    </header>
+    <div class="container">
+      <div class="article-cover"><% if (post.cover_image) { %><img src="<%= post.cover_image %>" alt=""><% } else { %><%- include('partials/ph', { label: 'Blog cover image' }) %><% } %></div>
+      <div class="article-layout">
+        <div class="prose"><%- md(post.body) %></div>
+        <aside class="article-aside">
+          <div class="card" style="background:var(--navy);border-color:var(--navy);color:var(--on-navy)">
+            <span class="icon-tile" style="background:var(--on-dark-accent-soft);color:var(--on-dark-accent)"><%- icon('truck') %></span>
+            <h3 style="color:#fff">Looking for a better CDL-A job?</h3>
+            <p style="color:var(--on-navy-muted);font-size:15px">Answer a few questions and we'll match you with carriers that fit. Free for drivers.</p>
+            <a class="btn btn--light btn--block" href="/apply">Get matched <%- icon('arrow-right') %></a>
+          </div>
+          <div style="margin-top:20px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px">Follow us <%- include('partials/social') %></div>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <% if (related.length) { %>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Keep reading</span><h2>More from the blog</h2></div>
+      <div class="grid grid-2"><% related.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %></div>
+    </div>
+  </section>
+  <% } %>
+  <%- include('partials/cta-band') %>
+</main>
+<%- include('partials/footer') %>

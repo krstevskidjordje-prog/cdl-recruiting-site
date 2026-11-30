@@ -1,0 +1,85 @@
+<%- include('partials/head', { bodyClass: 'has-sticky-cta' }) %>
+<%- include('partials/header-minimal') %>
+<main id="main">
+  <section class="lp-hero dot-grid">
+    <%- include('partials/route-line', { style: 'width:1000px;right:-300px;top:40px' }) %>
+    <div class="container lp-grid">
+      <div class="lp-copy">
+        <div class="lp-intro">
+          <span class="eyebrow">CDL-A drivers · Hiring nationwide</span>
+          <h1>Tired of empty promises? Get a job that pays what it says.</h1>
+          <p class="lead">Tell us what you want once. A real recruiter matches you with company (CPM) or lease-purchase jobs that fit your pay, lanes and home time.</p>
+        </div>
+        <div class="lp-points">
+          <div class="lp-point"><span class="icon-tile"><%- icon('dollar') %></span><div><strong>Top-paying carriers</strong><span>Real CPM and percentage numbers before you ever talk to a carrier.</span></div></div>
+          <div class="lp-point"><span class="icon-tile"><%- icon('home') %></span><div><strong>Home time that's actually honored</strong><span>Daily, weekly or OTR. You pick it and we hold carriers to it.</span></div></div>
+          <div class="lp-point"><span class="icon-tile"><%- icon('refresh') %></span><div><strong>SAP drivers welcome</strong><span>We work with carriers that hire drivers who completed SAP.</span></div></div>
+          <div class="lp-point"><span class="icon-tile"><%- icon('shield') %></span><div><strong>100% free for drivers</strong><span>Carriers pay us. You never pay a fee.</span></div></div>
+        </div>
+        <div class="lp-proof">
+          <div class="avatars" aria-hidden="true"><div class="ph ph--avatar"></div><div class="ph ph--avatar"></div><div class="ph ph--avatar"></div><div class="ph ph--avatar"></div></div>
+          <p><strong><%= config.stats[0].value %> drivers placed.</strong> Average time to first offer: <strong><%= config.stats[2].value %></strong>.</p>
+        </div>
+      </div>
+      <div class="lp-form">
+        <div class="lp-mobile-intro">
+          <span class="eyebrow">CDL-A drivers</span>
+          <h1>Get a job that pays what it says.</h1>
+          <p>Free for drivers. Takes about 60 seconds.</p>
+        </div>
+        <%- include('partials/apply-form', { values, errors, jobTitle: job && job.title }) %>
+      </div>
+    </div>
+  </section>
+
+  <hr class="lane-divider">
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">How it works</span>
+        <h2>One form. Real offers.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step__num">1</div><h3>Fill out the form</h3><p>60 seconds. No resume, no account, no fees.</p></div>
+        <div class="step"><div class="step__num">2</div><h3>A recruiter calls you</h3><p>Usually the same business day. We learn what you need.</p></div>
+        <div class="step"><div class="step__num">3</div><h3>Pick your offer</h3><p>Only jobs that fit. We help you through orientation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Driver stories</span>
+        <h2>Drivers like you made the switch</h2>
+      </div>
+      <div class="grid grid-3">
+        <% testimonials.forEach(item => { %><%- include('partials/testimonial-card', { item }) %><% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions drivers ask us</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Does it cost anything? <%- icon('plus') %></summary><p>No. Carriers pay us to find great drivers. You will never pay a placement fee.</p></details>
+        <details><summary>I completed SAP. Can you still help? <%- icon('plus') %></summary><p>Yes. Select your SAP status on the form and we'll only match you with carriers that consider SAP-completed drivers. Your status is shared only with those carriers.</p></details>
+        <details><summary>What's the difference between CPM and lease purchase? <%- icon('plus') %></summary><p>Company drivers are paid per mile (CPM) and the carrier covers the truck. Lease-purchase drivers lease a truck and earn a percentage of each load, with more upside and more responsibility. Not sure? Choose "Open to both" and we'll walk you through it.</p></details>
+        <details><summary>How much experience do I need? <%- icon('plus') %></summary><p>Most carriers want 6 months to 1 year of verifiable CDL-A experience, but some hire recent graduates. Apply and we'll tell you what's available for you.</p></details>
+        <details><summary>How fast will I hear back? <%- icon('plus') %></summary><p>Usually within one business day, often the same day. You can also call us at <a href="<%= config.phoneHref %>"><%= config.phone %></a>.</p></details>
+      </div>
+      <p style="text-align:center;margin-top:36px"><a class="btn btn--primary btn--lg" href="#apply" data-scroll-to-form>Start my application <%- icon('arrow-right') %></a></p>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-cta" data-sticky-cta>
+  <a class="btn btn--primary btn--lg" href="#apply" data-scroll-to-form>Apply now: 60 seconds</a>
+  <a class="btn btn--lg" href="<%= config.phoneHref %>" aria-label="Call us"><%- icon('phone') %></a>
+</div>
+<%- include('partials/footer-minimal') %>

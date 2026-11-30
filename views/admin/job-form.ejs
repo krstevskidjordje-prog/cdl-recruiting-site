@@ -1,0 +1,51 @@
+<%- include('_top') %>
+<% const j = job; %>
+<div class="admin-top"><h1><%= j.id ? 'Edit job' : 'New job' %></h1><div class="actions"><a class="btn" href="/admin/jobs"><%- icon('arrow-left') %> All jobs</a></div></div>
+<form class="admin-form" method="post" action="/admin/jobs<%= j.id ? '/' + j.id : '' %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div>
+    <div class="card">
+      <h2>Basics</h2>
+      <div class="field"><label for="title">Job title</label><input id="title" name="title" type="text" required value="<%= j.title || '' %>" placeholder="Regional Dry Van Company Driver"></div>
+      <div class="field-row">
+        <div class="field"><label for="job_type">Job type</label><select id="job_type" name="job_type"><% JOB_TYPES.forEach(([k, l]) => { %><option value="<%= k %>" <%= j.job_type === k ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+        <div class="field"><label for="route_type">Route type</label><select id="route_type" name="route_type"><% ROUTE_TYPES.forEach(r => { %><option <%= j.route_type === r ? 'selected' : '' %>><%= r %></option><% }) %></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="equipment">Equipment</label><select id="equipment" name="equipment"><% EQUIPMENT.forEach(r => { %><option <%= j.equipment === r ? 'selected' : '' %>><%= r %></option><% }) %></select></div>
+        <div class="field"><label for="home_time">Home time</label><input id="home_time" name="home_time" type="text" value="<%= j.home_time || '' %>" placeholder="Home weekly"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="hiring_area">Hiring area (shown to drivers)</label><input id="hiring_area" name="hiring_area" type="text" value="<%= j.hiring_area || '' %>" placeholder="Texas, Oklahoma & Arkansas"></div>
+        <div class="field"><label for="hiring_states">Hiring states (for filters)</label><input id="hiring_states" name="hiring_states" type="text" value="<%= j.hiring_states || 'ALL' %>"><span class="hint">ALL, or state codes like TX,OK,AR</span></div>
+      </div>
+      <div class="field"><label for="experience_min">Minimum experience</label><input id="experience_min" name="experience_min" type="text" value="<%= j.experience_min || '' %>" placeholder="6+ months CDL-A"></div>
+    </div>
+    <div class="card">
+      <h2>Pay</h2>
+      <div class="field-row">
+        <div class="field"><label for="pay_min">Pay from</label><input id="pay_min" name="pay_min" type="number" step="0.01" value="<%= j.pay_min ?? '' %>" placeholder="0.68"></div>
+        <div class="field"><label for="pay_max">Pay to</label><input id="pay_max" name="pay_max" type="number" step="0.01" value="<%= j.pay_max ?? '' %>" placeholder="0.74"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pay_unit">Pay unit</label><select id="pay_unit" name="pay_unit"><% PAY_UNITS.forEach(([k, l]) => { %><option value="<%= k %>" <%= j.pay_unit === k ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+        <div class="field"><label for="pay_note">Pay note</label><input id="pay_note" name="pay_note" type="text" value="<%= j.pay_note || '' %>" placeholder="Avg. $1,650–$1,900/week"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Details</h2>
+      <div class="field"><label for="highlights">Benefits / highlights (one per line)</label><textarea id="highlights" name="highlights" rows="6"><%= j.highlights || '' %></textarea></div>
+      <div class="field"><label for="requirements">Requirements (one per line)</label><textarea id="requirements" name="requirements" rows="5"><%= j.requirements || '' %></textarea></div>
+      <div class="field"><label for="description">Description (Markdown supported)</label><textarea id="description" name="description" rows="8"><%= j.description || '' %></textarea></div>
+    </div>
+  </div>
+  <div class="card" style="position:sticky;top:24px">
+    <h2>Publish</h2>
+    <div class="field"><label class="switch">Live on job board <input type="checkbox" name="active" value="1" <%= j.active ? 'checked' : '' %>></label></div>
+    <div class="field"><label class="switch">Featured on home page <input type="checkbox" name="featured" value="1" <%= j.featured ? 'checked' : '' %>></label></div>
+    <div class="field"><label class="switch">SAP-friendly <input type="checkbox" name="sap_friendly" value="1" <%= j.sap_friendly ? 'checked' : '' %>></label></div>
+    <div class="field"><label for="slug">URL slug</label><input id="slug" name="slug" type="text" value="<%= j.slug || '' %>" placeholder="auto from title"><span class="hint">/jobs/<b><%= j.slug || 'your-job-title' %></b></span></div>
+    <button class="btn btn--primary btn--lg btn--block" type="submit">Save job</button>
+  </div>
+</form>
+<%- include('_bottom') %>

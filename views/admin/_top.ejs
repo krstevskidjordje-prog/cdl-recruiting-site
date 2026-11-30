@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-palette="<%= palette %>">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><%= title %> · Admin · <%= config.siteName %></title>
+<script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/admin.css">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<%- include('../partials/icons') %>
+<% const items = [['/admin','dashboard','Dashboard'],['/admin/applications','users','Applications'],['/admin/leads','handshake','Carrier inquiries'],['/admin/jobs','truck','Jobs'],['/admin/posts','file','Blog posts'],['/admin/testimonials','message','Testimonials']]; %>
+<div class="admin">
+  <aside class="admin-side">
+    <%- include('../partials/logo') %>
+    <% items.forEach(([href, ic, label]) => { const active = href === '/admin' ? path === '/admin' || path === '/admin/' : path.startsWith(href); %>
+      <a class="nav-item" href="<%= href %>"<%- active ? ' aria-current="page"' : '' %>><%- icon(ic) %><%= label %></a>
+    <% }) %>
+    <div class="spacer"></div>
+    <a class="nav-item" href="/" target="_blank"><%- icon('external') %>View site</a>
+    <a class="nav-item" href="#" data-theme-toggle><%- icon('moon') %>Toggle theme</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="nav-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--on-navy-muted)"><%- icon('logout') %>Sign out</button></form>
+  </aside>
+  <main class="admin-main">
+    <% if (flash) { %><div class="flash"><%= flash %></div><% } %>

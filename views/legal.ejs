@@ -1,0 +1,60 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid" style="padding-bottom:24px">
+    <div class="container container--narrow">
+      <span class="eyebrow">Legal</span>
+      <h1><%= doc === 'privacy' ? 'Privacy Policy' : 'Terms of Use' %></h1>
+      <p class="lead">Last updated: [DATE]</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="container container--narrow">
+      <div class="card" style="background:var(--warn-soft);border-color:transparent;color:var(--warn);margin-bottom:32px;padding:18px 22px;font-weight:500">
+        Template only. Have a qualified attorney review and complete this page before launch.
+      </div>
+      <div class="prose">
+      <% if (doc === 'privacy') { %>
+        <p>This Privacy Policy explains how <%= config.siteName %> ("we", "us") collects, uses and shares information when you visit our website or apply through it.</p>
+        <h2>Information we collect</h2>
+        <ul>
+          <li><strong>Information you give us:</strong> name, phone number, email, state of residence, driving experience, SAP status, job preferences, and anything you include in a message.</li>
+          <li><strong>Automatically collected:</strong> IP address, browser type, pages visited, referring URL and ad-campaign parameters (UTM tags).</li>
+          <li><strong>Cookies and pixels:</strong> we use cookies and advertising pixels from Meta, Reddit and Google to measure ad performance and show relevant ads.</li>
+        </ul>
+        <h2>How we use your information</h2>
+        <ul>
+          <li>To match you with job opportunities and contact you about them</li>
+          <li>To share your application with carriers you may be a fit for</li>
+          <li>To measure and improve our advertising and website</li>
+          <li>To comply with legal obligations</li>
+        </ul>
+        <h2>Calls and text messages</h2>
+        <p>If you check the consent box on our application, you agree to the following: <em><%= tcpaText %></em></p>
+        <p>You can opt out of text messages at any time by replying STOP. Mobile information and SMS opt-in consent are never sold or shared with third parties for their marketing purposes.</p>
+        <h2>Sharing</h2>
+        <p>We share driver information with motor carriers for hiring purposes, with service providers who help us run our business, and when required by law. We do not sell your personal information.</p>
+        <h2>Your choices</h2>
+        <p>You can ask us to access, correct or delete your information by emailing <a href="mailto:<%= config.email %>"><%= config.email %></a>. Depending on where you live, you may have additional rights under state law.</p>
+        <h2>Contact</h2>
+        <p><%= config.siteName %> · [Mailing address] · <a href="<%= config.phoneHref %>"><%= config.phone %></a></p>
+      <% } else { %>
+        <p>By using this website you agree to these Terms of Use. If you do not agree, please do not use the site.</p>
+        <h2>Our service</h2>
+        <p><%= config.siteName %> is a driver recruiting service. We are not a motor carrier and do not employ drivers on behalf of carriers unless stated. Hiring decisions are made by the carriers.</p>
+        <h2>Job listings</h2>
+        <p>Pay, home time and other job details are provided by carriers and may change. Listings are not offers of employment.</p>
+        <h2>Your information</h2>
+        <p>You agree that the information you submit is accurate. See our <a href="/privacy">Privacy Policy</a> for how we use it.</p>
+        <h2>Communications</h2>
+        <p>Consent to calls and texts is optional and is not a condition of using our service. Reply STOP to any text to opt out.</p>
+        <h2>Limitation of liability</h2>
+        <p>The site is provided "as is". To the extent permitted by law, we are not liable for any indirect or consequential damages arising from use of the site.</p>
+        <h2>Contact</h2>
+        <p>Questions? Email <a href="mailto:<%= config.email %>"><%= config.email %></a>.</p>
+      <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

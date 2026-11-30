@@ -1,0 +1,31 @@
+<%# Interactive matcher: chips filter the live job list (embedded as JSON). Works as plain links without JS. %>
+<% const groups = [
+  ['sap', [['1', "I'm an SAP driver"]]],
+  ['type', [['cpm', 'Company driver (CPM)'], ['ltp', 'Lease purchase']]],
+  ['equipment', [['Dry Van', 'I run dry van'], ['Reefer', 'I run reefer'], ['Flatbed', 'I want flatbed'], ['Tanker', 'Tanker / Hazmat']]],
+  ['route', [['OTR', 'I want OTR'], ['Regional', 'I want regional'], ['Dedicated', 'Dedicated lanes'], ['Local', 'Local / home daily']]],
+]; %>
+<section class="section matcher-section" id="matcher">
+  <div class="container matcher">
+    <div>
+      <span class="eyebrow">The matcher</span>
+      <h2>Do we have a job for someone like you?</h2>
+      <p class="lead">Tap everything that fits. We'll show you how many live openings match, right now.</p>
+      <div class="chips" data-matcher-chips>
+        <% groups.forEach(([group, opts]) => opts.forEach(([value, text]) => { %>
+          <a class="chip" href="/jobs?<%= group %>=<%= encodeURIComponent(value) %>" data-group="<%= group %>" data-value="<%= value %>" role="button" aria-pressed="false"><%- icon('check', 'chip__check') %><%= text %></a>
+        <% })) %>
+      </div>
+    </div>
+    <div class="card matcher-panel" data-matcher-panel aria-live="polite">
+      <div class="matcher-panel__count"><b data-count><%= matcherJobs.length %></b><span data-count-label>live openings right now</span></div>
+      <p class="matcher-panel__hint" data-hint>Pick one or more chips to narrow it down.</p>
+      <ul class="matcher-list" data-list></ul>
+      <div class="matcher-panel__actions">
+        <a class="btn btn--primary btn--lg" href="/apply" data-apply>Apply for these <%- icon('arrow-right') %></a>
+        <a class="btn btn--lg" href="/jobs" data-see>See all matches</a>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="matcher-data"><%- JSON.stringify(matcherJobs).replace(/</g, '\\u003c') %></script>
+</section>

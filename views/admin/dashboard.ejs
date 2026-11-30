@@ -1,0 +1,32 @@
+<%- include('_top') %>
+<div class="admin-top"><h1>Dashboard</h1><div class="actions"><a class="btn" href="/admin/jobs/new"><%- icon('plus') %> New job</a><a class="btn btn--primary" href="/admin/posts/new"><%- icon('plus') %> New blog post</a></div></div>
+<div class="kpis">
+  <a class="kpi" href="/admin/applications?status=new"><b><%= counts.newApps %></b><span>New applications</span></a>
+  <a class="kpi" href="/admin/applications"><b><%= counts.apps7 %></b><span>Applications, last 7 days</span></a>
+  <a class="kpi" href="/admin/leads"><b><%= counts.leads %></b><span>New carrier inquiries</span></a>
+  <a class="kpi" href="/admin/jobs"><b><%= counts.jobs %></b><span>Active jobs</span></a>
+  <a class="kpi" href="/admin/posts"><b><%= counts.posts %></b><span>Published posts</span></a>
+</div>
+<div class="admin-form">
+  <div>
+    <h2 style="font-size:1.2rem">Latest applications</h2>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Driver</th><th>State</th><th>Type</th><th>SAP</th><th>Source</th><th>Status</th></tr></thead>
+      <tbody>
+      <% if (!recent.length) { %><tr><td colspan="6" class="muted">No applications yet. They'll appear here as drivers apply.</td></tr><% } %>
+      <% recent.forEach(a => { %>
+        <tr><td><a href="/admin/applications/<%= a.id %>"><%= a.first_name %> <%= a.last_name %></a><div class="muted"><%= formatDate(a.created_at) %></div></td><td><%= a.state %></td><td><%= label(JOB_PREF, a.job_pref) %></td><td><%= label(SAP_STATUS, a.sap_status) %></td><td><%= a.utm_source || 'direct' %></td><td><span class="status status--<%= a.status %>"><%= a.status %></span></td></tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>Applications by source (30 days)</h2>
+    <% if (!sources.length) { %><p class="muted" style="color:var(--muted)">No data yet. Add UTM tags to your ad links, e.g. <code>?utm_source=facebook&amp;utm_campaign=dryvan</code>.</p><% } %>
+    <% const max = Math.max(1, ...sources.map(s => s.n)); sources.forEach(s => { %>
+      <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span><%= s.src %></span><span><%= s.n %></span></div>
+      <div style="height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:<%= Math.round(s.n / max * 100) %>%;background:var(--accent)"></i></div></div>
+    <% }) %>
+  </div>
+</div>
+<%- include('_bottom') %>

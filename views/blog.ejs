@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <%- include('partials/route-line', { style: 'width:900px;right:-200px;top:0' }) %>
+    <div class="container">
+      <span class="eyebrow">The blog</span>
+      <h1>Straight talk for CDL-A drivers</h1>
+      <p class="lead">New every week: pay, lease purchase, SAP return-to-duty, home time and how to land a better trucking job.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <nav class="cat-pills" aria-label="Categories">
+        <a href="/blog" aria-current="<%= !category %>">All posts</a>
+        <% categories.forEach(c => { %><a href="/blog?category=<%= encodeURIComponent(c.category) %>" aria-current="<%= category === c.category %>"><%= c.category %></a><% }) %>
+      </nav>
+      <% if (!posts.length) { %>
+        <div class="card empty"><h3>No posts here yet</h3><p><a href="/blog">See all posts</a></p></div>
+      <% } else { %>
+        <%- include('partials/post-card', { post: posts[0], feature: true }) %>
+        <div class="grid grid-3" style="margin-top:24px">
+          <% posts.slice(1).forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+  <%- include('partials/cta-band') %>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('_top') %>
+<div class="admin-top"><h1><%= app.first_name %> <%= app.last_name %></h1><div class="actions"><a class="btn" href="/admin/applications"><%- icon('arrow-left') %> All applications</a><a class="btn btn--primary" href="tel:<%= app.phone %>"><%- icon('phone') %> Call</a></div></div>
+<div class="admin-form">
+  <div class="card">
+    <dl class="dl">
+      <dt>Applied</dt><dd><%= formatDate(app.created_at) %> (<%= app.created_at %> UTC)</dd>
+      <dt>Phone</dt><dd><a href="tel:<%= app.phone %>"><%= app.phone %></a></dd>
+      <dt>Email</dt><dd><a href="mailto:<%= app.email %>"><%= app.email %></a></dd>
+      <dt>Preferred contact</dt><dd><%= label(CONTACT_METHODS, app.contact_method) %></dd>
+      <dt>State</dt><dd><%= app.state %></dd>
+      <dt>Experience</dt><dd><%= label(EXPERIENCE, app.experience) %></dd>
+      <dt>SAP status</dt><dd><%= label(SAP_STATUS, app.sap_status) %></dd>
+      <dt>Job type</dt><dd><%= label(JOB_PREF, app.job_pref) %></dd>
+      <dt>Applied for</dt><dd><% if (app.job_slug) { %><a href="/jobs/<%= app.job_slug %>" target="_blank"><%= app.job_title %></a><% } else { %>General application<% } %></dd>
+      <dt>Call/text consent</dt><dd><%= app.tcpa_consent ? 'Yes' : 'No' %></dd>
+      <% if (app.consent_text) { %><dt>Consent wording</dt><dd style="font-weight:400;font-size:13px;color:var(--muted)"><%= app.consent_text %></dd><% } %>
+      <dt>Source</dt><dd><%= [app.utm_source, app.utm_medium, app.utm_campaign, app.utm_content].filter(Boolean).join(' / ') || 'direct' %></dd>
+      <dt>Landing page</dt><dd><%= app.landing_path || '—' %></dd>
+      <dt>Referrer</dt><dd><%= app.referrer || '—' %></dd>
+      <dt>IP / device</dt><dd style="font-weight:400;font-size:13px;color:var(--muted)"><%= app.ip %> · <%= app.user_agent %></dd>
+    </dl>
+  </div>
+  <div>
+    <form class="card" method="post" action="/admin/applications/<%= app.id %>">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <h2>Status &amp; notes</h2>
+      <div class="field"><label for="st">Status</label><select id="st" name="status"><% statuses.forEach(s => { %><option <%= app.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select></div>
+      <div class="field"><label for="n">Notes</label><textarea id="n" name="notes" rows="6"><%= app.notes %></textarea></div>
+      <button class="btn btn--primary btn--block" type="submit">Save</button>
+    </form>
+    <form method="post" action="/admin/applications/<%= app.id %>/delete" data-confirm="Delete this application permanently?" style="margin-top:12px">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn--danger btn--block btn--sm" type="submit"><%- icon('trash') %> Delete application</button>
+    </form>
+  </div>
+</div>
+<%- include('_bottom') %>

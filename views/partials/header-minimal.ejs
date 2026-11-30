@@ -1,0 +1,12 @@
+<header class="site-header site-header--minimal" data-header>
+  <div class="container">
+    <%- include('logo') %>
+    <div class="header-actions">
+      <a class="header-phone" href="<%= config.phoneHref %>">
+        <span class="header-phone__icon"><%- icon('phone') %></span>
+        <span><small>Questions? Call a recruiter</small><%= config.phone %></span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><%- icon('sun', 'i-sun') %><%- icon('moon', 'i-moon') %></button>
+    </div>
+  </div>
+</header>

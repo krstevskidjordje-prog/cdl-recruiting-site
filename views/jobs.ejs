@@ -1,0 +1,72 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <%- include('partials/route-line', { style: 'width:900px;right:-200px;top:0' }) %>
+    <div class="container">
+      <span class="eyebrow">Job board</span>
+      <h1>CDL-A jobs that fit your life</h1>
+      <p class="lead">Company (CPM) and lease-purchase jobs across the country. Pay and home time up front. Filter by what matters to you.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container board">
+      <form class="card filters" method="get" action="/jobs" data-filters id="filters">
+        <h2>Filter jobs <% if (anyFilter) { %><a href="/jobs">Clear all</a><% } %></h2>
+        <div class="field">
+          <label for="q">Search</label>
+          <input id="q" type="search" name="q" value="<%= f.q %>" placeholder="e.g. reefer, Texas">
+        </div>
+        <div class="field">
+          <span class="label">Job type</span>
+          <div class="choices choices--pill">
+            <label class="choice"><input type="radio" name="type" value="" <%= !f.type ? 'checked' : '' %>><span>All</span></label>
+            <label class="choice"><input type="radio" name="type" value="cpm" <%= f.type === 'cpm' ? 'checked' : '' %>><span>Company · CPM</span></label>
+            <label class="choice"><input type="radio" name="type" value="ltp" <%= f.type === 'ltp' ? 'checked' : '' %>><span>Lease purchase</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="route">Route type</label>
+          <select id="route" name="route"><option value="">Any route</option><% ROUTE_TYPES.forEach(r => { %><option <%= f.route === r ? 'selected' : '' %>><%= r %></option><% }) %></select>
+        </div>
+        <div class="field">
+          <label for="equipment">Equipment</label>
+          <select id="equipment" name="equipment"><option value="">Any equipment</option><% EQUIPMENT.forEach(r => { %><option <%= f.equipment === r ? 'selected' : '' %>><%= r %></option><% }) %></select>
+        </div>
+        <div class="field">
+          <label for="fstate">Hiring from state</label>
+          <select id="fstate" name="state"><option value="">Any state</option><% STATES.forEach(([k, l]) => { %><option value="<%= k %>" <%= f.state === k ? 'selected' : '' %>><%= l %></option><% }) %></select>
+        </div>
+        <div class="field">
+          <label class="switch">SAP-friendly only <input type="checkbox" name="sap" value="1" <%= f.sap ? 'checked' : '' %>></label>
+        </div>
+        <button class="btn btn--primary btn--block no-js-only" type="submit">Show jobs</button>
+      </form>
+
+      <div>
+        <div class="board__bar">
+          <span class="board__count"><strong><%= jobs.length %></strong> <%= jobs.length === 1 ? 'job' : 'jobs' %> found</span>
+          <button class="btn btn--sm filters-toggle" type="button" data-filters-toggle aria-controls="filters" aria-expanded="false"><%- icon('filter') %> Filters</button>
+        </div>
+        <% if (jobs.length) { %>
+        <div class="grid grid-2">
+          <% jobs.forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %>
+        </div>
+        <% } else { %>
+        <div class="card empty">
+          <span class="icon-tile"><%- icon('search') %></span>
+          <h3>No jobs match those filters right now</h3>
+          <p class="lead" style="margin:0 auto 20px">New seats open every week. Apply once and we'll call you when one fits.</p>
+          <a class="btn btn--primary" href="/apply">Get matched instead <%- icon('arrow-right') %></a>
+        </div>
+        <% } %>
+        <div class="card" style="margin-top:24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--accent-soft);border-color:transparent">
+          <div><h3 style="margin:0 0 4px">Don't see the right fit?</h3><p style="margin:0;color:var(--muted)">Many jobs never get posted. Apply once and we'll match you directly.</p></div>
+          <a class="btn btn--primary" href="/apply">Apply in 60 seconds <%- icon('arrow-right') %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

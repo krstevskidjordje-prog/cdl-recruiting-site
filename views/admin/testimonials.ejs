@@ -1,0 +1,22 @@
+<%- include('_top') %>
+<div class="admin-top"><h1>Testimonials</h1><div class="actions"><a class="btn btn--primary" href="/admin/testimonials/new"><%- icon('plus') %> New testimonial</a></div></div>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Name</th><th>Audience</th><th>Media</th><th>Quote</th><th>Featured</th><th></th></tr></thead>
+  <tbody>
+  <% if (!items.length) { %><tr><td colspan="6" class="muted">No testimonials yet.</td></tr><% } %>
+  <% items.forEach(t => { %>
+    <tr>
+      <td><a href="/admin/testimonials/<%= t.id %>/edit"><%= t.name %></a><div class="muted"><%= t.role %></div></td>
+      <td><%= t.audience === 'company' ? 'Carrier' : 'Driver' %></td>
+      <td><%= t.media_type === 'none' ? '—' : t.media_type + (t.media_url ? '' : ' (placeholder)') %></td>
+      <td style="max-width:380px" class="muted"><%= t.quote.length > 110 ? t.quote.slice(0, 110) + '…' : t.quote %></td>
+      <td><%= t.featured ? '★' : '' %></td>
+      <td><div class="row-actions">
+        <a class="btn btn--sm" href="/admin/testimonials/<%= t.id %>/edit" aria-label="Edit"><%- icon('edit') %></a>
+        <form method="post" action="/admin/testimonials/<%= t.id %>/delete" data-confirm="Delete this testimonial?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn--sm btn--danger" type="submit" aria-label="Delete"><%- icon('trash') %></button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('_bottom') %>

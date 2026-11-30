@@ -1,0 +1,36 @@
+<%- include('_top') %>
+<div class="admin-top"><h1><%= t.id ? 'Edit testimonial' : 'New testimonial' %></h1><div class="actions"><a class="btn" href="/admin/testimonials"><%- icon('arrow-left') %> All testimonials</a></div></div>
+<form class="admin-form" method="post" action="/admin/testimonials<%= t.id ? '/' + t.id : '' %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div>
+    <div class="card">
+      <div class="field-row">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required value="<%= t.name || '' %>" placeholder="Marcus T."></div>
+        <div class="field"><label for="role">Role / detail</label><input id="role" name="role" type="text" value="<%= t.role || '' %>" placeholder="Company driver · Regional Dry Van"></div>
+      </div>
+      <div class="field"><label for="quote">Quote</label><textarea id="quote" name="quote" rows="4"><%= t.quote || '' %></textarea></div>
+      <div class="field-row">
+        <div class="field"><label for="audience">Audience</label><select id="audience" name="audience"><option value="driver" <%= t.audience === 'driver' ? 'selected' : '' %>>Driver</option><option value="company" <%= t.audience === 'company' ? 'selected' : '' %>>Carrier</option></select></div>
+        <div class="field"><label for="rating">Stars</label><select id="rating" name="rating"><% [5,4,3].forEach(r => { %><option <%= Number(t.rating) === r ? 'selected' : '' %>><%= r %></option><% }) %></select></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Photo or video</h2>
+      <% if (t.media_url) { %>
+        <div class="preview-media"><% if (t.media_type === 'video' && !youtubeEmbed(t.media_url)) { %><video src="<%= t.media_url %>" controls style="width:100%"></video><% } else if (t.media_type === 'image') { %><img src="<%= t.media_url %>" alt=""><% } else { %><p><%= t.media_url %></p><% } %></div>
+        <label class="check" style="margin-bottom:14px"><input type="checkbox" name="remove_media" value="1"> Remove current media</label>
+      <% } %>
+      <div class="field"><label for="media_type">Media type</label><select id="media_type" name="media_type"><option value="none" <%= t.media_type === 'none' ? 'selected' : '' %>>None (quote only)</option><option value="image" <%= t.media_type === 'image' ? 'selected' : '' %>>Photo</option><option value="video" <%= t.media_type === 'video' ? 'selected' : '' %>>Video</option></select><span class="hint">Choosing Photo/Video without a file shows a placeholder.</span></div>
+      <div class="field"><label for="media">Upload photo or video</label><input id="media" name="media" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"><span class="hint">MP4 recommended for video. Max 250 MB.</span></div>
+      <div class="field"><label for="media_link">…or paste a YouTube link</label><input id="media_link" name="media_link" type="url" value="<%= t.media_url && youtubeEmbed(t.media_url) ? t.media_url : '' %>" placeholder="https://youtube.com/shorts/…"></div>
+      <div class="field"><label for="poster">Video thumbnail (optional)</label><input id="poster" name="poster" type="file" accept="image/*"></div>
+    </div>
+  </div>
+  <div class="card" style="position:sticky;top:24px">
+    <h2>Display</h2>
+    <div class="field"><label class="switch">Featured (home &amp; landing page) <input type="checkbox" name="featured" value="1" <%= t.featured ? 'checked' : '' %>></label></div>
+    <div class="field"><label for="sort_order">Sort order</label><input id="sort_order" name="sort_order" type="number" value="<%= t.sort_order || 0 %>"><span class="hint">Lower numbers show first.</span></div>
+    <button class="btn btn--primary btn--lg btn--block" type="submit">Save testimonial</button>
+  </div>
+</form>
+<%- include('_bottom') %>

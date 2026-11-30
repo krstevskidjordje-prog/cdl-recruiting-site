@@ -1,0 +1,25 @@
+<%- include('_top') %>
+<div class="admin-top"><h1>Jobs</h1><div class="actions"><a class="btn btn--primary" href="/admin/jobs/new"><%- icon('plus') %> New job</a></div></div>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Job</th><th>Type</th><th>Pay</th><th>Area</th><th>Apps</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% if (!jobs.length) { %><tr><td colspan="7" class="muted">No jobs yet. <a href="/admin/jobs/new">Add your first job</a>.</td></tr><% } %>
+  <% jobs.forEach(j => { const p = formatPay(j); %>
+    <tr>
+      <td><a href="/admin/jobs/<%= j.id %>/edit"><%= j.title %></a><div class="muted"><%= j.route_type %> · <%= j.equipment %><%= j.featured ? ' · ★ Featured' : '' %><%= j.sap_friendly ? ' · SAP-friendly' : '' %></div></td>
+      <td><%= j.job_type === 'ltp' ? 'Lease purchase' : 'Company CPM' %></td>
+      <td><%= p.amount %> <span class="muted"><%= p.unit %></span></td>
+      <td><%= j.hiring_area %></td>
+      <td><%= j.apps %></td>
+      <td><span class="status status--<%= j.active ? 'active' : 'inactive' %>"><%= j.active ? 'Live' : 'Hidden' %></span></td>
+      <td><div class="row-actions">
+        <% if (j.active) { %><a class="btn btn--sm" href="/jobs/<%= j.slug %>" target="_blank" aria-label="View"><%- icon('external') %></a><% } %>
+        <a class="btn btn--sm" href="/admin/jobs/<%= j.id %>/edit" aria-label="Edit"><%- icon('edit') %></a>
+        <form method="post" action="/admin/jobs/<%= j.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn--sm" type="submit"><%= j.active ? 'Hide' : 'Publish' %></button></form>
+        <form method="post" action="/admin/jobs/<%= j.id %>/delete" data-confirm="Delete this job? Applications stay saved."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn--sm btn--danger" type="submit" aria-label="Delete"><%- icon('trash') %></button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('_bottom') %>

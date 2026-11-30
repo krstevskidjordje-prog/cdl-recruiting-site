@@ -1,0 +1,106 @@
+<%#
+  Driver application form (two steps with JS, one long form without).
+  Params: values, errors, heading, subheading, jobTitle
+%>
+<% const v = locals.values || {}; const e = locals.errors || {};
+   const err = (k) => e[k] ? `<span class="field-error" id="err-${k}">${e[k]}</span>` : '';
+   const cls = (k) => 'field' + (e[k] ? ' has-error' : ''); %>
+<form class="form-card apply-form" action="/apply" method="post" novalidate data-stepped-form id="apply">
+  <div class="form-card__head">
+    <h2><%= locals.heading || 'Get matched in 60 seconds' %></h2>
+    <p><%= locals.subheading || 'Tell us what you want. A recruiter will reach out with jobs that fit.' %></p>
+  </div>
+  <% if (Object.keys(e).length) { %><div class="form-alert" role="alert">Please fix the highlighted fields below.</div><% } %>
+
+  <div class="progress" aria-hidden="true"><span data-step-label>Step 1 of 2</span><span class="progress__bar"><i data-step-bar></i></span></div>
+
+  <% if (v.job_id) { %><input type="hidden" name="job_id" value="<%= v.job_id %>"><% } %>
+  <% ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_path','referrer'].forEach(k => { %><input type="hidden" name="<%= k %>" value="<%= v[k] || '' %>" data-track="<%= k %>"><% }) %>
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset class="form-step is-active" data-step="1">
+    <% if (locals.jobTitle) { %><p class="badge badge--blue" style="margin-bottom:14px"><%- icon('briefcase') %> Applying for: <%= jobTitle %></p><% } %>
+    <div class="<%= cls('job_pref') %>">
+      <span class="label" id="lbl-pref">What kind of job do you want?</span>
+      <div class="choices choices--3" role="radiogroup" aria-labelledby="lbl-pref">
+        <% JOB_PREF.forEach(([k, l]) => { const [main, sub] = k === 'cpm' ? ['Company driver', 'Paid per mile (CPM)'] : k === 'ltp' ? ['Lease purchase', 'Own your truck (LTP)'] : ['Open to both', 'Show me everything']; %>
+        <label class="choice"><input type="radio" name="job_pref" value="<%= k %>" required <%= v.job_pref === k ? 'checked' : '' %>><span><%= main %><small><%= sub %></small></span></label>
+        <% }) %>
+      </div>
+      <%- err('job_pref') %>
+    </div>
+    <div class="field-row">
+      <div class="<%= cls('experience') %>">
+        <label for="experience">CDL-A experience</label>
+        <select id="experience" name="experience" required>
+          <option value="">Select…</option>
+          <% EXPERIENCE.forEach(([k, l]) => { %><option value="<%= k %>" <%= v.experience === k ? 'selected' : '' %>><%= l %></option><% }) %>
+        </select>
+        <%- err('experience') %>
+      </div>
+      <div class="<%= cls('state') %>">
+        <label for="state">State you live in</label>
+        <select id="state" name="state" required autocomplete="address-level1">
+          <option value="">Select…</option>
+          <% STATES.forEach(([k, l]) => { %><option value="<%= k %>" <%= v.state === k ? 'selected' : '' %>><%= l %></option><% }) %>
+        </select>
+        <%- err('state') %>
+      </div>
+    </div>
+    <div class="<%= cls('sap_status') %>">
+      <label for="sap_status">SAP status</label>
+      <select id="sap_status" name="sap_status" required aria-describedby="sap-hint">
+        <option value="">Select…</option>
+        <% SAP_STATUS.forEach(([k, l]) => { %><option value="<%= k %>" <%= v.sap_status === k ? 'selected' : '' %>><%= l %></option><% }) %>
+      </select>
+      <span class="hint" id="sap-hint">Be honest here. We work with carriers that hire SAP drivers.</span>
+      <%- err('sap_status') %>
+    </div>
+    <div class="step-actions">
+      <button type="button" class="btn btn--primary btn--lg js-only" data-next>Continue <%- icon('arrow-right') %></button>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-step" data-step="2">
+    <div class="field-row">
+      <div class="<%= cls('first_name') %>">
+        <label for="first_name">First name</label>
+        <input id="first_name" name="first_name" type="text" required autocomplete="given-name" value="<%= v.first_name || '' %>">
+        <%- err('first_name') %>
+      </div>
+      <div class="<%= cls('last_name') %>">
+        <label for="last_name">Last name</label>
+        <input id="last_name" name="last_name" type="text" required autocomplete="family-name" value="<%= v.last_name || '' %>">
+        <%- err('last_name') %>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="<%= cls('phone') %>">
+        <label for="phone">Mobile phone</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel-national" placeholder="(555) 555-5555" value="<%= v.phone || '' %>" data-phone>
+        <%- err('phone') %>
+      </div>
+      <div class="<%= cls('email') %>">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" required autocomplete="email" value="<%= v.email || '' %>">
+        <%- err('email') %>
+      </div>
+    </div>
+    <div class="<%= cls('contact_method') %>">
+      <span class="label" id="lbl-contact">Best way to reach you</span>
+      <div class="choices choices--pill" role="radiogroup" aria-labelledby="lbl-contact">
+        <% CONTACT_METHODS.forEach(([k, l]) => { %><label class="choice"><input type="radio" name="contact_method" value="<%= k %>" required <%= (v.contact_method || 'call') === k ? 'checked' : '' %>><span><%= l %></span></label><% }) %>
+      </div>
+      <%- err('contact_method') %>
+    </div>
+    <div class="<%= cls('tcpa_consent') %>">
+      <label class="check"><input type="checkbox" name="tcpa_consent" value="yes" <%= v.tcpa_consent ? 'checked' : '' %>><span><%= locals.tcpaText %> See our <a href="/privacy" target="_blank">Privacy Policy</a> and <a href="/terms" target="_blank">Terms</a>.</span></label>
+      <%- err('tcpa_consent') %>
+    </div>
+    <div class="step-actions">
+      <button type="button" class="btn btn--ghost btn--lg js-only" data-back aria-label="Back to step 1"><%- icon('arrow-left') %></button>
+      <button type="submit" class="btn btn--primary btn--lg">Get matched now <%- icon('arrow-right') %></button>
+    </div>
+  </fieldset>
+  <p class="form-note"><%- icon('lock') %> Your info stays private. Never sold. 100% free.</p>
+</form>

@@ -1,0 +1,28 @@
+<% const nav = [['/jobs','Open Positions'],['/about','About'],['/testimonials','Testimonials'],['/blog','Blog'],['/companies','For Companies']]; %>
+<div class="topbar">
+  <div class="container">
+    <span class="topbar__msg"><%- icon('shield') %> <span>Free for drivers.</span> <span class="long">We never charge a placement fee.</span></span>
+    <div class="topbar__right">
+      <a href="<%= config.phoneHref %>"><%- icon('phone') %> <%= config.phone %></a>
+      <%- include('social') %>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-header>
+  <div class="container">
+    <%- include('logo') %>
+    <nav class="nav" aria-label="Main">
+      <% nav.forEach(([href, label]) => { %><a href="<%= href %>"<%- path === href || (href !== '/' && path.startsWith(href + '/')) ? ' aria-current="page"' : '' %>><%= label %></a><% }) %>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><%- icon('sun', 'i-sun') %><%- icon('moon', 'i-moon') %></button>
+      <a class="btn btn--primary btn--apply-header" href="/apply">Apply Now <%- icon('arrow-right') %></a>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><%- icon('menu') %></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <% nav.forEach(([href, label]) => { %><a href="<%= href %>"><%= label %></a><% }) %>
+  <a class="btn btn--primary btn--lg btn--block" href="/apply">Apply Now: Takes 60 Seconds</a>
+  <a class="btn btn--lg btn--block" href="<%= config.phoneHref %>"><%- icon('phone') %> Call <%= config.phone %></a>
+</nav>

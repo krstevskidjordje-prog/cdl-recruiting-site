@@ -1,0 +1,22 @@
+<%- include('_top') %>
+<div class="admin-top"><h1>Blog posts</h1><div class="actions"><a class="btn btn--primary" href="/admin/posts/new"><%- icon('plus') %> New post</a></div></div>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% if (!posts.length) { %><tr><td colspan="5" class="muted">No posts yet.</td></tr><% } %>
+  <% posts.forEach(p => { %>
+    <tr>
+      <td><a href="/admin/posts/<%= p.id %>/edit"><%= p.title %></a><div class="muted">/blog/<%= p.slug %></div></td>
+      <td><%= p.category %></td>
+      <td><%= formatDate(p.published_at || p.created_at) %></td>
+      <td><span class="status status--<%= p.published ? 'active' : 'inactive' %>"><%= p.published ? 'Published' : 'Draft' %></span></td>
+      <td><div class="row-actions">
+        <% if (p.published) { %><a class="btn btn--sm" href="/blog/<%= p.slug %>" target="_blank" aria-label="View"><%- icon('external') %></a><% } %>
+        <a class="btn btn--sm" href="/admin/posts/<%= p.id %>/edit" aria-label="Edit"><%- icon('edit') %></a>
+        <form method="post" action="/admin/posts/<%= p.id %>/delete" data-confirm="Delete this post permanently?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn--sm btn--danger" type="submit" aria-label="Delete"><%- icon('trash') %></button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('_bottom') %>

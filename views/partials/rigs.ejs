@@ -1,0 +1,28 @@
+<%# Line-art trailers. Stroke = currentColor, so they follow the palette. %>
+<% const wheels = (a, b) => `<g class="rig__wheels"><circle cx="${a}" cy="84" r="10"/><circle cx="${a}" cy="84" r="3.5"/><circle cx="${b}" cy="84" r="10"/><circle cx="${b}" cy="84" r="3.5"/></g>`;
+   const gear = `<path d="M44 74v14M38 88h12"/>`;
+   const rigs = [
+     { key: 'Dry Van', note: 'No-touch · drop & hook', svg:
+       `<rect x="14" y="16" width="228" height="58" rx="2"/><path d="M14 74h228"/>${gear}<path d="M236 20v50M230 20v50" class="rig__detail"/>
+        <path d="M60 16v58M106 16v58M152 16v58M198 16v58" class="rig__detail"/>${wheels(186, 212)}<path d="M240 76v10h6" />` },
+     { key: 'Reefer', note: 'Temperature-controlled', svg:
+       `<rect x="22" y="16" width="220" height="58" rx="2"/><rect x="6" y="22" width="16" height="36" rx="2"/><path d="M10 28h8M10 34h8M10 40h8M10 46h8M10 52h8" class="rig__detail"/>
+        <path d="M22 74h220"/>${gear}<path d="M236 20v50M230 20v50" class="rig__detail"/><path d="M80 16v58M138 16v58M196 16v58" class="rig__detail"/>${wheels(186, 212)}` },
+     { key: 'Flatbed', note: 'Tarp & securement pay', svg:
+       `<path d="M10 66h236v8H10z"/><path d="M30 66v-3M60 66v-3M90 66v-3M120 66v-3M150 66v-3M180 66v-3M210 66v-3M240 66v-3" class="rig__detail"/>
+        <rect x="40" y="44" width="70" height="22" rx="1" class="rig__load"/><rect x="118" y="34" width="92" height="32" rx="1" class="rig__load"/><path d="M75 44l-6 22M164 34l-8 32" class="rig__detail"/>
+        ${gear}${wheels(186, 212)}` },
+     { key: 'Tanker', note: 'Hazmat & tanker premiums', svg:
+       `<rect x="14" y="22" width="228" height="48" rx="24"/><path d="M40 22v-6h30v6M118 22v-6h30v6M196 22v-6h20v6" class="rig__detail"/><path d="M30 14h200" class="rig__detail"/>
+        <path d="M30 70v4h196v-4"/>${gear}${wheels(186, 212)}` },
+   ]; %>
+<div class="rigs <%= locals.light ? 'rigs--light' : '' %>">
+  <% rigs.forEach(r => { %>
+  <a class="rig reveal" href="/jobs?equipment=<%= encodeURIComponent(r.key) %>">
+    <svg viewBox="0 0 256 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%- r.svg %></svg>
+    <strong><%= r.key %></strong>
+    <span><%= r.note %></span>
+    <% if (locals.counts) { const n = counts[r.key] || 0; %><em class="rig__count"><%= n ? n + ' open ' + (n === 1 ? 'position' : 'positions') : 'Apply to be notified' %></em><% } %>
+  </a>
+  <% }) %>
+</div>

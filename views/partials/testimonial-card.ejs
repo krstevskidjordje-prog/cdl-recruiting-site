@@ -1,0 +1,24 @@
+<% const t = item; const yt = youtubeEmbed(t.media_url); %>
+<article class="card t-card" data-audience="<%= t.audience %>">
+  <% if (t.media_type !== 'none') { %>
+  <div class="t-card__media">
+    <% if (t.media_type === 'video' && yt) { %>
+      <iframe src="<%= yt %>" title="Video testimonial from <%= t.name %>" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <% } else if (t.media_type === 'video' && t.media_url) { %>
+      <video src="<%= t.media_url %>" <% if (t.poster_url) { %>poster="<%= t.poster_url %>"<% } %> controls preload="none" playsinline></video>
+    <% } else if (t.media_type === 'image' && t.media_url) { %>
+      <img src="<%= t.media_url %>" alt="<%= t.name %>" loading="lazy">
+    <% } else { %>
+      <%- include('ph', { label: t.media_type === 'video' ? 'Video testimonial' : 'Driver photo', kind: t.media_type === 'video' ? 'video' : 'photo' }) %>
+    <% } %>
+  </div>
+  <% } %>
+  <div class="t-card__body">
+    <div class="stars" aria-label="<%= t.rating %> out of 5 stars"><% for (let i = 0; i < (t.rating || 5); i++) { %><%- icon('star') %><% } %></div>
+    <blockquote><%= t.quote %></blockquote>
+    <div class="t-person">
+      <div class="ph ph--avatar" aria-hidden="true"></div>
+      <div><strong><%= t.name %></strong><span><%= t.role %></span></div>
+    </div>
+  </div>
+</article>
