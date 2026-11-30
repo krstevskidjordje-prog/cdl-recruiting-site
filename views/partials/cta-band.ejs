@@ -1,14 +1,11 @@
-<section class="section section--sm">
+<%# Closing section on inner pages: the same two entry points as the home page hero. %>
+<section class="section section--alt dot-grid closing-cta">
   <div class="container">
-    <div class="cta-band reveal">
-      <div>
-        <h2><%= locals.heading || 'Your next truck job is one form away.' %></h2>
-        <p><%= locals.text || 'Answer a few quick questions and a recruiter will call you with jobs that match your pay, route and home-time goals.' %></p>
-      </div>
-      <div class="cta-band__actions">
-        <a class="btn btn--light btn--lg" href="/apply">Apply in 60 seconds <%- icon('arrow-right') %></a>
-        <a class="btn btn--outline-light btn--lg" href="<%= config.phoneHref %>"><%- icon('phone') %> <%= config.phone %></a>
-      </div>
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Get started</span>
+      <h2><%= locals.heading || 'Ready when you are.' %></h2>
+      <p class="lead"><%= locals.text || "Drivers, apply in about 60 seconds. Carriers, tell us what you need and we'll reply within one business day." %></p>
     </div>
+    <%- include('apply-cards') %>
   </div>
 </section>

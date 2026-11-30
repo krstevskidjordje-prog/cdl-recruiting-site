@@ -256,7 +256,7 @@ function renderCompanies(res, { values = {}, errors = {}, status = 200 } = {}) {
   res.status(status).render('companies', {
     title: 'Hire CDL-A Drivers | ' + config.siteName,
     description: 'Pre-screened CDL-A company and lease-purchase drivers for carriers nationwide. Tell us how many seats you need to fill.',
-    values, errors, testimonials: db.prepare("SELECT * FROM testimonials WHERE audience = 'company' ORDER BY sort_order LIMIT 2").all(),
+    values, errors, faqs: FAQS, testimonials: db.prepare("SELECT * FROM testimonials WHERE audience = 'company' ORDER BY sort_order LIMIT 2").all(),
   });
 }
 

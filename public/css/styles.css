@@ -1102,3 +1102,7 @@ main { overflow-x: clip; }
   .mission__media { margin-bottom: 24px; }
   .mission__media .hero__stripes { right: -10px; top: -14px; width: 96px; height: 96px; }
 }
+
+/* Inner page heroes share the home hero's background */
+.page-hero:not(.band-dark), .article-head { background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%); }
+.closing-cta .apply-card { box-shadow: var(--shadow); }

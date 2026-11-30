@@ -1,0 +1,16 @@
+<%# How-it-works steps. Param: audience = 'drivers' | 'companies'; cta = false to hide the button. %>
+<% if (audience === 'companies') { %>
+<ol class="hiw-steps">
+  <li class="hiw-step"><span class="hiw-step__num">1</span><h3>Tell us what you need</h3><p>Seats to fill, lanes, equipment, pay, home time and your hiring criteria.</p><span class="hiw-step__time"><%- icon('clock') %> 5-minute form or call</span></li>
+  <li class="hiw-step"><span class="hiw-step__num">2</span><h3>We source &amp; screen</h3><p>We find drivers and screen every one against your requirements before you see them.</p><span class="hiw-step__time"><%- icon('shield') %> Pre-screened candidates</span></li>
+  <li class="hiw-step"><span class="hiw-step__num">3</span><h3>You interview &amp; hire</h3><p>Talk only to qualified, interested drivers. We follow up through orientation.</p><span class="hiw-step__time"><%- icon('calendar') %> Weekly pipeline updates</span></li>
+</ol>
+<% if (locals.cta !== false) { %><div class="hiw-cta"><a class="btn btn--primary btn--lg" href="/companies#hire">Request drivers <%- icon('arrow-right') %></a></div><% } %>
+<% } else { %>
+<ol class="hiw-steps">
+  <li class="hiw-step"><span class="hiw-step__num">1</span><h3>Apply in 60 seconds</h3><p>Tell us your experience, home state, SAP status and whether you want company or lease purchase.</p><span class="hiw-step__time"><%- icon('clock') %> 60 seconds</span></li>
+  <li class="hiw-step"><span class="hiw-step__num">2</span><h3>Talk to a recruiter</h3><p>A real person calls to learn your must-haves: pay, home time, lanes and equipment.</p><span class="hiw-step__time"><%- icon('phone') %> Same business day</span></li>
+  <li class="hiw-step"><span class="hiw-step__num">3</span><h3>Pick your offer</h3><p>Compare offers with pay and home time in writing. We help through orientation.</p><span class="hiw-step__time"><%- icon('calendar') %> Usually within 48 hours</span></li>
+</ol>
+<% if (locals.cta !== false) { %><div class="hiw-cta"><a class="btn btn--primary btn--lg" href="/apply">Apply as a driver <%- icon('arrow-right') %></a></div><% } %>
+<% } %>

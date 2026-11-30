@@ -12,43 +12,7 @@
         <p class="lead">We help experienced CDL-A drivers find carriers that pay what they promise, and help fleets fill seats with drivers who fit. Company and lease-purchase, coast to coast.</p>
       </div>
 
-      <div class="apply-cards">
-        <article class="apply-card apply-card--driver">
-          <div class="apply-card__top">
-            <span class="icon-tile"><%- icon('truck') %></span>
-            <span class="apply-card__who">For drivers</span>
-          </div>
-          <h2>Find your next CDL-A job</h2>
-          <ul class="check-list">
-            <li><%- icon('check') %>Free, always. No placement fees</li>
-            <li><%- icon('check') %>Company (CPM) and lease-purchase jobs</li>
-            <li><%- icon('check') %>SAP-friendly carriers available</li>
-          </ul>
-          <div class="apply-card__actions">
-            <a class="btn btn--primary btn--lg" href="/apply">Apply as a driver <%- icon('arrow-right') %></a>
-            <a class="apply-card__link" href="/jobs">Browse open positions</a>
-          </div>
-          <p class="apply-card__note"><%- icon('clock') %> Takes about 60 seconds</p>
-        </article>
-
-        <article class="apply-card apply-card--company on-dark">
-          <div class="apply-card__top">
-            <span class="icon-tile"><%- icon('users') %></span>
-            <span class="apply-card__who">For companies</span>
-          </div>
-          <h2>Hire qualified drivers</h2>
-          <ul class="check-list">
-            <li><%- icon('check') %>Drivers pre-screened to your criteria</li>
-            <li><%- icon('check') %>Company, lease-purchase &amp; owner-operators</li>
-            <li><%- icon('check') %>One point of contact, weekly updates</li>
-          </ul>
-          <div class="apply-card__actions">
-            <a class="btn btn--light btn--lg" href="/companies#hire">Request drivers <%- icon('arrow-right') %></a>
-            <a class="apply-card__link" href="/companies">How we work with carriers</a>
-          </div>
-          <p class="apply-card__note"><%- icon('clock') %> Reply within one business day</p>
-        </article>
-      </div>
+      <%- include('partials/apply-cards') %>
 
       <ul class="trust-row">
         <li><%- icon('shield') %>No fees for drivers</li>
@@ -133,21 +97,11 @@
       </div>
 
       <div class="hiw-panel" id="hiw-drivers" role="tabpanel" aria-labelledby="tab-drivers">
-        <ol class="hiw-steps">
-          <li class="hiw-step"><span class="hiw-step__num">1</span><h3>Apply in 60 seconds</h3><p>Tell us your experience, home state, SAP status and whether you want company or lease purchase.</p><span class="hiw-step__time"><%- icon('clock') %> 60 seconds</span></li>
-          <li class="hiw-step"><span class="hiw-step__num">2</span><h3>Talk to a recruiter</h3><p>A real person calls to learn your must-haves: pay, home time, lanes and equipment.</p><span class="hiw-step__time"><%- icon('phone') %> Same business day</span></li>
-          <li class="hiw-step"><span class="hiw-step__num">3</span><h3>Pick your offer</h3><p>Compare offers with pay and home time in writing. We help through orientation.</p><span class="hiw-step__time"><%- icon('calendar') %> Usually within 48 hours</span></li>
-        </ol>
-        <div class="hiw-cta"><a class="btn btn--primary btn--lg" href="/apply">Apply as a driver <%- icon('arrow-right') %></a></div>
+        <%- include('partials/hiw-steps', { audience: 'drivers' }) %>
       </div>
 
       <div class="hiw-panel" id="hiw-companies" role="tabpanel" aria-labelledby="tab-companies">
-        <ol class="hiw-steps">
-          <li class="hiw-step"><span class="hiw-step__num">1</span><h3>Tell us what you need</h3><p>Seats to fill, lanes, equipment, pay, home time and your hiring criteria.</p><span class="hiw-step__time"><%- icon('clock') %> 5-minute form or call</span></li>
-          <li class="hiw-step"><span class="hiw-step__num">2</span><h3>We source &amp; screen</h3><p>We find drivers and screen every one against your requirements before you see them.</p><span class="hiw-step__time"><%- icon('shield') %> Pre-screened candidates</span></li>
-          <li class="hiw-step"><span class="hiw-step__num">3</span><h3>You interview &amp; hire</h3><p>Talk only to qualified, interested drivers. We follow up through orientation.</p><span class="hiw-step__time"><%- icon('calendar') %> Weekly pipeline updates</span></li>
-        </ol>
-        <div class="hiw-cta"><a class="btn btn--primary btn--lg" href="/companies#hire">Request drivers <%- icon('arrow-right') %></a></div>
+        <%- include('partials/hiw-steps', { audience: 'companies' }) %>
       </div>
     </div>
   </section>
@@ -166,14 +120,7 @@
         </div>
       </div>
       <div>
-        <% [['drivers', 'For drivers'], ['companies', 'For companies']].forEach(([g, label]) => { %>
-          <h3 class="faq-group"><%= label %></h3>
-          <div class="faq">
-            <% faqs.filter(f => f.group === g).forEach((f, i) => { %>
-              <details<%= g === 'drivers' && i === 0 ? ' open' : '' %>><summary><%= f.q %> <%- icon('plus') %></summary><p><%= f.a %></p></details>
-            <% }) %>
-          </div>
-        <% }) %>
+        <%- include('partials/faq-list', { faqs }) %>
       </div>
     </div>
   </section>

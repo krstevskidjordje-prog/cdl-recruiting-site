@@ -1,0 +1,10 @@
+<%# FAQ accordion. Params: faqs, groups (default both), headings (default true). %>
+<% const gs = locals.groups || [['drivers', 'For drivers'], ['companies', 'For companies']]; %>
+<% gs.forEach(([g, label], gi) => { %>
+  <% if (locals.headings !== false) { %><h3 class="faq-group"><%= label %></h3><% } %>
+  <div class="faq">
+    <% faqs.filter(f => f.group === g).forEach((f, i) => { %>
+      <details<%= gi === 0 && i === 0 ? ' open' : '' %>><summary><%= f.q %> <%- icon('plus') %></summary><p><%= f.a %></p></details>
+    <% }) %>
+  </div>
+<% }) %>
