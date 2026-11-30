@@ -1,5 +1,5 @@
 <% const pay = formatPay(job); %>
-<article class="card card--hover job-card">
+<article class="card card--hover job-card" data-type="<%= job.job_type %>" data-route="<%= job.route_type %>" data-equipment="<%= job.equipment %>" data-states="<%= job.hiring_states %>" data-sap="<%= job.sap_friendly %>">
   <div class="job-card__top">
     <span class="badge <%= job.job_type === 'ltp' ? 'badge--amber' : 'badge--blue' %>"><%- icon(job.job_type === 'ltp' ? 'briefcase' : 'truck') %><%= job.job_type === 'ltp' ? 'Lease purchase' : 'Company · CPM' %></span>
     <% if (job.sap_friendly) { %><span class="badge badge--green"><%- icon('refresh') %>SAP-friendly</span><% } %>
