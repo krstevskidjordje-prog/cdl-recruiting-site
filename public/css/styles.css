@@ -1027,9 +1027,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 820px) { .apply-cards { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .apply-card__actions .btn { width: 100%; } }
 
-.trust-row { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; color: var(--ink-2); font-weight: 600; font-size: 14.5px; }
-.trust-row li { display: flex; align-items: center; gap: 8px; }
-.trust-row .icon { color: var(--icon-fg); width: 18px; height: 18px; }
 
 /* Open positions: light trailer tiles */
 .rigs--light .rig { background: var(--surface); border: 1px solid var(--line); color: var(--ink); box-shadow: var(--shadow-sm); }
