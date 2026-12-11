@@ -7,7 +7,7 @@ const env = process.env;
 const phone = env.PHONE || '(555) 010-0199'; // PLACEHOLDER (555-01xx is a reserved fictional range)
 
 module.exports = {
-  siteName: env.SITE_NAME || 'DJK Recruiting',
+  siteName: env.SITE_NAME || 'Milewise Recruiting',
   tagline: 'CDL-A Driver Recruiting',
 
   // Color palette. 'navy-orange' = palette 1 (#17365D / #F28C28),
