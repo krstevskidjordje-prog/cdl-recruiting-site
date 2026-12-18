@@ -48,6 +48,7 @@
   --btn-light-fg: #0b1a33;
   --btn-light-hover: #eaf1ff;
   --ph-1: #c9d6ea; --ph-2: #9fb3d3; --ph-3: #6d86b0;
+  --wm-m: rgba(15, 26, 43, .05); --wm-road: rgba(29, 94, 232, .12);
   --shadow-sm: 0 1px 2px rgba(15, 26, 43, 0.06), 0 1px 1px rgba(15, 26, 43, 0.04);
   --shadow: 0 10px 30px -12px rgba(15, 26, 43, 0.18), 0 2px 6px rgba(15, 26, 43, 0.05);
   --shadow-lg: 0 30px 60px -20px rgba(11, 26, 51, 0.30);
@@ -56,7 +57,7 @@
   --radius: 14px;
   --radius-lg: 22px;
 
-  --font-display: 'Barlow', 'Inter', system-ui, sans-serif;
+  --font-display: 'Montserrat', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --container: 1200px;
@@ -180,6 +181,60 @@
 }
 /* In this palette the dark navy bands sit lighter than the dark page, so give them an edge */
 :root[data-palette="navy-orange"] .topbar { background: #102844; }
+
+/* =========================================================
+   Palette · "Mile Wise" (default) — from the logo sheet
+   #0B2D56 navy · #E67E22 orange · #F5E9D7 cream
+   ========================================================= */
+:root[data-palette="milewise"] {
+  --bg: #faf1e6; --bg-alt: #f4e6d3; --surface: #fffcf7; --surface-2: #fbf5ec;
+  --ink: #1e2b3c; --ink-2: #33415a; --muted: #5f6876; --line: #eadbc6; --line-strong: #d8c4a6; --heading: #0b2d56;
+  --accent: #e67e22; --accent-hover: #cf6e17; --accent-ink: #ffffff; --accent-soft: #f9e0c5; --accent-soft-2: #f3c99a;
+  --accent-text: #0b2d56; --icon-fg: #b4600f; --hl: #c8661a; --eyebrow: #0b2d56;
+  --navy: #0a2240; --navy-2: #12345f; --on-navy: #f5e9d7; --on-navy-muted: #bac4d2;
+  --on-dark-accent: #f0974a; --on-dark-accent-soft: rgba(230, 126, 34, .16);
+  --glow: rgba(230, 126, 34, .14); --glow-2: rgba(245, 233, 215, .06);
+  --cta-bg: #0a2240; --btn-light-bg: #e67e22; --btn-light-fg: #ffffff; --btn-light-hover: #cf6e17;
+  --dot: rgba(11, 45, 86, .09);
+  --ph-1: #d8cbb7; --ph-2: #a99d8a; --ph-3: #2f4560;
+  --wm-m: rgba(11, 45, 86, .055); --wm-road: rgba(230, 126, 34, .16);
+  --shadow-sm: 0 1px 2px rgba(11, 45, 86, .06), 0 1px 1px rgba(11, 45, 86, .04);
+  --shadow: 0 10px 30px -12px rgba(11, 45, 86, .20), 0 2px 6px rgba(11, 45, 86, .05);
+  --shadow-lg: 0 30px 60px -22px rgba(11, 45, 86, .30);
+  color-scheme: light;
+}
+:root[data-palette="milewise"][data-theme="dark"] {
+  --bg: #08172b; --bg-alt: #0b1e36; --surface: #0f2643; --surface-2: #0c213b;
+  --ink: #f3e9db; --ink-2: #dccfbc; --muted: #a6afbd; --line: #1c355a; --line-strong: #2a4a75; --heading: #f5e9d7;
+  --accent: #e67e22; --accent-hover: #f0974a; --accent-ink: #ffffff; --accent-soft: #2c2419; --accent-soft-2: #4a3216;
+  --accent-text: #f0a15a; --icon-fg: #f0a15a; --hl: #f0974a; --eyebrow: #f5e9d7;
+  --navy: #0a2240; --navy-2: #12345f; --on-navy: #f5e9d7; --on-navy-muted: #bac4d2;
+  --on-dark-accent: #f0974a; --on-dark-accent-soft: rgba(230, 126, 34, .16);
+  --glow: rgba(230, 126, 34, .14); --glow-2: rgba(245, 233, 215, .05);
+  --cta-bg: #0a2240; --btn-light-bg: #e67e22; --btn-light-fg: #ffffff; --btn-light-hover: #f0974a;
+  --dot: rgba(245, 233, 215, .06);
+  --ph-1: #243a58; --ph-2: #1a2d47; --ph-3: #0e1d33;
+  --wm-m: rgba(245, 233, 215, .035); --wm-road: rgba(230, 126, 34, .10);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 12px 30px -12px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3); --shadow-lg: 0 30px 60px -20px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="milewise"]:not([data-theme="light"]) {
+    --bg: #08172b; --bg-alt: #0b1e36; --surface: #0f2643; --surface-2: #0c213b;
+  --ink: #f3e9db; --ink-2: #dccfbc; --muted: #a6afbd; --line: #1c355a; --line-strong: #2a4a75; --heading: #f5e9d7;
+  --accent: #e67e22; --accent-hover: #f0974a; --accent-ink: #ffffff; --accent-soft: #2c2419; --accent-soft-2: #4a3216;
+  --accent-text: #f0a15a; --icon-fg: #f0a15a; --hl: #f0974a; --eyebrow: #f5e9d7;
+  --navy: #0a2240; --navy-2: #12345f; --on-navy: #f5e9d7; --on-navy-muted: #bac4d2;
+  --on-dark-accent: #f0974a; --on-dark-accent-soft: rgba(230, 126, 34, .16);
+  --glow: rgba(230, 126, 34, .14); --glow-2: rgba(245, 233, 215, .05);
+  --cta-bg: #0a2240; --btn-light-bg: #e67e22; --btn-light-fg: #ffffff; --btn-light-hover: #f0974a;
+  --dot: rgba(245, 233, 215, .06);
+  --ph-1: #243a58; --ph-2: #1a2d47; --ph-3: #0e1d33;
+  --wm-m: rgba(245, 233, 215, .035); --wm-road: rgba(230, 126, 34, .10);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 12px 30px -12px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3); --shadow-lg: 0 30px 60px -20px rgba(0,0,0,.7);
+  color-scheme: dark;
+  }
+}
 
 /* =========================================================
    Base
@@ -1103,3 +1158,82 @@ main { overflow-x: clip; }
 /* Inner page heroes share the home hero's background */
 .page-hero:not(.band-dark), .article-head { background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%); }
 .closing-cta .apply-card { box-shadow: var(--shadow); }
+
+/* =========================================================
+   MILE WISE brand layer (logo, type, buttons, details)
+   ========================================================= */
+
+/* Logo: mark | divider | wordmark + tagline */
+.logo { gap: 12px; color: var(--heading); }
+.logo:hover { color: var(--heading); }
+.logo__mark, .site-footer .logo__mark, .admin-side .logo__mark { width: 54px; height: auto; background: none; box-shadow: none; border-radius: 0; display: block; }
+.logo__mark svg { width: 100%; height: auto; display: block; }
+.logo__divider { width: 1.5px; height: 38px; background: currentColor; opacity: .9; flex: none; }
+.logo__name { font: 700 22px/1 var(--font-display); letter-spacing: .03em; }
+.logo__tag { font: 600 8.5px/1 var(--font-display); letter-spacing: .2em; color: inherit; opacity: .9; margin-top: 6px; }
+.site-footer .logo, .admin-side .logo { color: var(--on-navy); }
+.site-footer .logo__tag, .admin-side .logo__tag { color: var(--on-navy); }
+@media (max-width: 420px) {
+  .logo { gap: 9px; }
+  .logo__mark { width: 42px; }
+  .logo__divider { height: 30px; }
+  .logo__name { font-size: 17px; }
+  .logo__tag { font-size: 6.6px; letter-spacing: .16em; margin-top: 5px; }
+}
+
+/* The mark's colors */
+.mark { --m: var(--heading); --l1: var(--heading); --l2: var(--accent); --d: var(--surface); --gap: var(--bg); }
+.mark__m { fill: var(--m); }
+.mark__lane1 { fill: var(--l1); }
+.mark__lane2 { fill: var(--l2); }
+.mark__gap { fill: none; stroke: var(--gap); stroke-width: 5; stroke-linejoin: round; }
+.mark__dash { fill: none; stroke: var(--d); stroke-width: 1.7; stroke-dasharray: 5.5 4; }
+.site-footer .mark, .admin-side .mark, .on-dark .mark { --m: var(--on-navy); --l1: var(--on-navy); --d: var(--navy); --gap: var(--navy); }
+
+/* Faded mark behind the home hero */
+.hero-watermark { position: absolute; z-index: 0; top: 24px; right: -8%; width: min(760px, 62vw); pointer-events: none; }
+.hero-watermark .mark { --m: var(--wm-m); --l1: var(--wm-m); --l2: var(--wm-road); --d: transparent; --gap: transparent; }
+.home-hero .container { position: relative; z-index: 1; }
+@media (max-width: 820px) { .hero-watermark { top: 8px; right: -30%; width: 120vw; opacity: .55; } }
+
+/* Type: Montserrat headings, a little tighter than the old condensed face */
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.7rem, 3.1vw, 2.45rem); font-weight: 700; letter-spacing: -.015em; }
+h3 { letter-spacing: -.01em; }
+.home-hero__head h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); }
+.page-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
+.lp-hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+.article-head h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.mission__statement { font-size: clamp(1.6rem, 2.9vw, 2.3rem); }
+.apply-card h2 { font-size: clamp(1.45rem, 2.3vw, 1.85rem); }
+.job-pay__amount, .stat__value, .matcher-panel__count b { letter-spacing: -.02em; }
+.eyebrow { font-size: 12.5px; letter-spacing: .18em; }
+
+/* Buttons: solid orange pill, outlined navy pill for secondary */
+.btn { font-weight: 700; border-width: 1.5px; --btn-bg: transparent; --btn-fg: var(--heading); --btn-bd: var(--heading); }
+/* re-declare the variants after the new default so they keep their fills */
+.btn--primary { --btn-bg: var(--accent); --btn-fg: var(--accent-ink); --btn-bd: var(--accent); }
+.btn--primary:hover { --btn-bg: var(--accent-hover); --btn-bd: var(--accent-hover); }
+.btn--light { --btn-bg: var(--btn-light-bg); --btn-fg: var(--btn-light-fg); --btn-bd: var(--btn-light-bg); }
+.btn--light:hover { --btn-bg: var(--btn-light-hover); --btn-bd: var(--btn-light-hover); }
+.btn--outline-light { --btn-bg: transparent; --btn-fg: var(--on-navy); --btn-bd: rgba(245, 233, 215, .55); }
+.btn--outline-light:hover { --btn-bd: var(--on-navy); }
+.btn--ghost { --btn-bg: transparent; }
+.btn--danger { --btn-fg: var(--danger); --btn-bd: color-mix(in srgb, var(--danger) 40%, transparent); }
+.btn:not(.btn--primary):not(.btn--light):not(.btn--outline-light):not(.btn--danger):hover { background: color-mix(in srgb, var(--heading) 7%, transparent); }
+.btn--primary { box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accent) 80%, transparent); }
+.on-dark .btn:not(.btn--primary):not(.btn--light):not(.btn--outline-light) { --btn-fg: var(--on-navy); --btn-bd: rgba(245, 233, 215, .6); }
+
+/* FAQ: rounded pill rows */
+.faq details { border-radius: 26px; padding: 0 24px; border-color: var(--line-strong); background: var(--surface); }
+.faq summary { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+.faq summary .icon { color: var(--heading); }
+
+/* Footer: outlined social circles */
+.on-dark .social-links a { background: transparent; border: 1.5px solid rgba(245, 233, 215, .55); color: var(--on-navy); }
+.on-dark .social-links a:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.topbar .social-links a { border: 0; }
+.footer-mark { display: none; }
+
+/* Cards pick up the warm surface */
+.apply-card--driver { background: var(--surface); }

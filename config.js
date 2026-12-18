@@ -8,12 +8,14 @@ const phone = env.PHONE || '(555) 010-0199'; // PLACEHOLDER (555-01xx is a reser
 
 module.exports = {
   siteName: env.SITE_NAME || 'Milewise Recruiting',
-  tagline: 'CDL-A Driver Recruiting',
+  tagline: 'Truck Driver Recruitment',
+  logoName: 'MILE WISE', // wordmark shown in the logo
 
-  // Color palette. 'navy-orange' = palette 1 (#17365D / #F28C28),
+  // Color palette. 'milewise' = brand colors from the logo (#0B2D56 / #E67E22 / #F5E9D7),
+  // 'navy-orange' = palette 1 (#17365D / #F28C28),
   // 'blue' = the first draft. Preview any palette with ?palette=NAME.
-  palette: env.PALETTE || 'navy-orange',
-  palettes: ['navy-orange', 'blue'],
+  palette: env.PALETTE || 'milewise',
+  palettes: ['milewise', 'navy-orange', 'blue'],
   siteUrl: (env.SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   phone,
   phoneHref: 'tel:+1' + phone.replace(/\D/g, '').slice(-10),
