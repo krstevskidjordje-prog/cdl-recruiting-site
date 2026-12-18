@@ -187,17 +187,17 @@
    #0B2D56 navy · #E67E22 orange · #F5E9D7 cream
    ========================================================= */
 :root[data-palette="milewise"] {
-  --bg: #faf1e6; --bg-alt: #f4e6d3; --surface: #fffcf7; --surface-2: #fbf5ec;
-  --ink: #1e2b3c; --ink-2: #33415a; --muted: #5f6876; --line: #eadbc6; --line-strong: #d8c4a6; --heading: #0b2d56;
-  --accent: #e67e22; --accent-hover: #cf6e17; --accent-ink: #ffffff; --accent-soft: #f9e0c5; --accent-soft-2: #f3c99a;
+  --bg: #fffaf5; --bg-alt: #fcf2e8; --surface: #ffffff; --surface-2: #fffaf6;
+  --ink: #1e2b3c; --ink-2: #33415a; --muted: #5f6876; --line: #f0e5d8; --line-strong: #e0d0bd; --heading: #0b2d56;
+  --accent: #e67e22; --accent-hover: #cf6e17; --accent-ink: #ffffff; --accent-soft: #fdeee0; --accent-soft-2: #f9dcc0;
   --accent-text: #0b2d56; --icon-fg: #b4600f; --hl: #c8661a; --eyebrow: #0b2d56;
   --navy: #0a2240; --navy-2: #12345f; --on-navy: #f5e9d7; --on-navy-muted: #bac4d2;
   --on-dark-accent: #f0974a; --on-dark-accent-soft: rgba(230, 126, 34, .16);
   --glow: rgba(230, 126, 34, .14); --glow-2: rgba(245, 233, 215, .06);
   --cta-bg: #0a2240; --btn-light-bg: #e67e22; --btn-light-fg: #ffffff; --btn-light-hover: #cf6e17;
   --dot: rgba(11, 45, 86, .09);
-  --ph-1: #d8cbb7; --ph-2: #a99d8a; --ph-3: #2f4560;
-  --wm-m: rgba(11, 45, 86, .055); --wm-road: rgba(230, 126, 34, .16);
+  --ph-1: #e2d8ca; --ph-2: #b0a698; --ph-3: #2f4560;
+  --wm-m: rgba(11, 45, 86, .05); --wm-road: rgba(230, 126, 34, .16);
   --shadow-sm: 0 1px 2px rgba(11, 45, 86, .06), 0 1px 1px rgba(11, 45, 86, .04);
   --shadow: 0 10px 30px -12px rgba(11, 45, 86, .20), 0 2px 6px rgba(11, 45, 86, .05);
   --shadow-lg: 0 30px 60px -22px rgba(11, 45, 86, .30);
