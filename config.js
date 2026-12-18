@@ -7,7 +7,7 @@ const env = process.env;
 const phone = env.PHONE || '(555) 010-0199'; // PLACEHOLDER (555-01xx is a reserved fictional range)
 
 module.exports = {
-  siteName: env.SITE_NAME || 'Milewise Recruiting',
+  siteName: env.SITE_NAME || 'Mile Wise Recruiting',
   tagline: 'Truck Driver Recruitment',
   logoName: 'MILE WISE', // wordmark shown in the logo
 
