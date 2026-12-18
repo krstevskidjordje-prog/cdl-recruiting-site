@@ -187,9 +187,9 @@
    #0B2D56 navy · #E67E22 orange · #F5E9D7 cream
    ========================================================= */
 :root[data-palette="milewise"] {
-  --bg: #fffaf5; --bg-alt: #fcf2e8; --surface: #ffffff; --surface-2: #fffaf6;
-  --ink: #1e2b3c; --ink-2: #33415a; --muted: #5f6876; --line: #f0e5d8; --line-strong: #e0d0bd; --heading: #0b2d56;
-  --accent: #e67e22; --accent-hover: #cf6e17; --accent-ink: #ffffff; --accent-soft: #fdeee0; --accent-soft-2: #f9dcc0;
+  --bg: #fffdfa; --bg-alt: #fef8f2; --surface: #ffffff; --surface-2: #fffcf9;
+  --ink: #1e2b3c; --ink-2: #33415a; --muted: #5f6876; --line: #efe8df; --line-strong: #e1d5c6; --heading: #0b2d56;
+  --accent: #e67e22; --accent-hover: #cf6e17; --accent-ink: #ffffff; --accent-soft: #fef2e7; --accent-soft-2: #fbe1c8;
   --accent-text: #0b2d56; --icon-fg: #b4600f; --hl: #c8661a; --eyebrow: #0b2d56;
   --navy: #0a2240; --navy-2: #12345f; --on-navy: #f5e9d7; --on-navy-muted: #bac4d2;
   --on-dark-accent: #f0974a; --on-dark-accent-soft: rgba(230, 126, 34, .16);
