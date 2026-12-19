@@ -10,6 +10,7 @@
         <% if (job.sap_friendly) { %><span class="badge badge--green"><%- icon('refresh') %>SAP-friendly</span><% } %>
       </div>
       <h1 style="max-width:22ch"><%= job.title %></h1>
+      <span hidden data-job-view="<%= job.id %>" data-job-title="<%= job.title %>"></span>
       <p class="lead" style="display:flex;align-items:center;gap:8px"><%- icon('map-pin') %> <%= job.hiring_area === 'Nationwide' ? 'Hiring nationwide' : 'Hiring in ' + job.hiring_area %></p>
     </div>
   </section>
@@ -17,8 +18,12 @@
   <section class="section" style="padding-top:8px">
     <div class="container job-layout">
       <div>
+        <div class="job-actions">
+          <button type="button" class="interest-btn interest-btn--lg" data-interest data-job-id="<%= job.id %>" data-job-title="<%= job.title %>" aria-pressed="false"><%- icon('heart') %><span>Interested</span></button>
+          <p class="pay-note"><%- icon('file') %> Example of a role we're filling now. Pay is the carrier's range; where you land depends on your experience and record. Your recruiter confirms the real offer in writing and can suggest better fits.</p>
+        </div>
         <div class="fact-grid">
-          <div class="fact"><div class="fact__label"><%- icon('dollar') %>Pay</div><div class="fact__value"><%= pay.amount %> <%= pay.unit %></div></div>
+          <div class="fact"><div class="fact__label"><%- icon('dollar') %>Pay range</div><div class="fact__value"><%= pay.amount %> <%= pay.unit %></div></div>
           <div class="fact"><div class="fact__label"><%- icon('home') %>Home time</div><div class="fact__value"><%= job.home_time %></div></div>
           <div class="fact"><div class="fact__label"><%- icon('route') %>Route</div><div class="fact__value"><%= job.route_type %></div></div>
           <div class="fact"><div class="fact__label"><%- icon('box') %>Equipment</div><div class="fact__value"><%= job.equipment %></div></div>
@@ -40,7 +45,7 @@
           <ul class="check-list"><% lines(job.requirements).forEach(l => { %><li><%- icon('check-circle') %><span><%= l %></span></li><% }) %></ul>
         </div>
         <% } %>
-        <p style="color:var(--muted);font-size:14px">Pay ranges are estimates provided by the carrier and vary with experience, miles and lane.</p>
+        
       </div>
 
       <aside class="job-aside">

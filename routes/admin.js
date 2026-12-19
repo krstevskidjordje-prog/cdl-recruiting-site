@@ -118,7 +118,7 @@ router.get('/applications', (req, res) => {
 router.get('/applications.csv', (req, res) => {
   const { sql, params } = appQuery(req.query);
   const rows = db.prepare(sql).all(params);
-  const cols = ['id', 'created_at', 'first_name', 'last_name', 'phone', 'email', 'contact_method', 'state', 'experience', 'sap_status', 'job_pref', 'job_title', 'tcpa_consent', 'status', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'notes'];
+  const cols = ['id', 'created_at', 'first_name', 'last_name', 'phone', 'email', 'contact_method', 'state', 'experience', 'sap_status', 'job_pref', 'job_title', 'jobs_interested', 'jobs_viewed', 'tcpa_consent', 'status', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'notes'];
   const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n');
   res.attachment(`applications-${new Date().toISOString().slice(0, 10)}.csv`).type('text/csv').send(csv);
 });
@@ -126,7 +126,8 @@ router.get('/applications.csv', (req, res) => {
 router.get('/applications/:id', (req, res, next) => {
   const app = db.prepare('SELECT a.*, j.title AS job_title, j.slug AS job_slug FROM applications a LEFT JOIN jobs j ON j.id = a.job_id WHERE a.id = ?').get(req.params.id);
   if (!app) return next();
-  res.render('admin/application', { title: `${app.first_name} ${app.last_name}`, app, statuses: APP_STATUSES });
+  const titles = (ids) => (ids ? db.prepare(`SELECT id, slug, title, active FROM jobs WHERE id IN (${ids.split(',').map(Number).filter(Boolean).join(',') || 0})`).all() : []);
+  res.render('admin/application', { title: `${app.first_name} ${app.last_name}`, app, interested: titles(app.jobs_interested), viewed: titles(app.jobs_viewed), statuses: APP_STATUSES });
 });
 
 router.post('/applications/:id', (req, res) => {

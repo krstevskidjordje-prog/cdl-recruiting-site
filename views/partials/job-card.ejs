@@ -3,15 +3,16 @@
   <div class="jcard__top">
     <span class="badge <%= job.job_type === 'ltp' ? 'badge--amber' : 'badge--blue' %>"><%- icon(job.job_type === 'ltp' ? 'briefcase' : 'truck') %><%= job.job_type === 'ltp' ? 'Lease purchase' : 'Company · CPM' %></span>
     <% if (job.sap_friendly) { %><span class="badge badge--green"><%- icon('refresh') %>SAP-friendly</span><% } %>
+    <button type="button" class="interest-btn" data-interest data-job-id="<%= job.id %>" data-job-title="<%= job.title %>" aria-pressed="false" aria-label="Save <%= job.title %> to my interested jobs"><%- icon('heart') %><span>Interested</span></button>
   </div>
   <h3><a href="/jobs/<%= job.slug %>"><%= job.title %></a></h3>
   <p class="jcard__area"><%= job.hiring_area %> · <%= ago(job.created_at) %></p>
-  <div class="jcard__pay"><b><%= pay.amount %></b><span><%= pay.unit %><% if (job.pay_note) { %> · <%= job.pay_note %><% } %></span></div>
+  <div class="jcard__pay"><small>Pay range · depends on experience</small><b><%= pay.amount %></b><span><%= pay.unit %><% if (job.pay_note) { %> · <%= job.pay_note %><% } %></span></div>
   <dl class="jcard__facts">
     <div><dt>Home time</dt><dd><%= job.home_time %></dd></div>
     <div><dt>Route</dt><dd><%= job.route_type %></dd></div>
     <div><dt>Equipment</dt><dd><%= job.equipment %></dd></div>
     <div><dt>Experience</dt><dd><%= job.experience_min %></dd></div>
   </dl>
-  <div class="jcard__go">View details &amp; apply <%- icon('arrow-right') %></div>
+  <div class="jcard__go">See details <%- icon('arrow-right') %></div>
 </article>

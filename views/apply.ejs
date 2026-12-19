@@ -9,7 +9,7 @@
         <h1>Get a CDL&#8209;A offer with <em>the pay in writing.</em></h1>
         <p class="lead">One 60-second form. A real recruiter calls you with company or lease-purchase jobs that match your pay, lanes and home time.</p>
         <ul class="ff-benefits">
-          <li><span class="ff-benefits__ic"><%- icon('dollar') %></span><span><b>Real numbers first</b>CPM or percentage, weekly miles and home time before you talk to a carrier.</span></li>
+          <li><span class="ff-benefits__ic"><%- icon('dollar') %></span><span><b>Real ranges first</b>CPM or percentage ranges, miles and home time, confirmed in writing before you commit.</span></li>
           <li><span class="ff-benefits__ic"><%- icon('refresh') %></span><span><b>SAP drivers welcome</b>We work with carriers that hire drivers who completed SAP.</span></li>
           <li><span class="ff-benefits__ic"><%- icon('shield') %></span><span><b>100% free, no résumé</b>Carriers pay us. You never pay a fee.</span></li>
         </ul>
@@ -29,17 +29,17 @@
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">Hiring this week</span>
-        <h2>A taste of what's open</h2>
-        <p class="lead">Your recruiter can tell you about more that never get posted.</p>
+        <h2>Examples of what we're hiring for</h2>
+        <p class="lead">Pick one to start with. Your recruiter confirms the details and can show you better fits that never get posted.</p>
       </div>
       <div class="grid grid-3">
         <% hiring.forEach(j => { const pay = formatPay(j); %>
         <a class="mini-job" href="/apply?job=<%= j.id %>#apply">
           <span class="mini-job__tags"><span class="badge <%= j.job_type === 'ltp' ? 'badge--amber' : 'badge--blue' %>"><%= j.job_type === 'ltp' ? 'Lease purchase' : 'Company · CPM' %></span><% if (j.sap_friendly) { %><span class="badge badge--green">SAP-friendly</span><% } %></span>
           <b class="mini-job__title"><%= j.title %></b>
-          <span class="mini-job__pay"><%= pay.amount %> <small><%= pay.unit %></small></span>
+          <span class="mini-job__pay"><small class="mini-job__range">Pay range</small><%= pay.amount %> <small><%= pay.unit %></small></span>
           <span class="mini-job__meta"><span><%- icon('home') %><%= j.home_time %></span><span><%- icon('map-pin') %><%= j.hiring_area %></span></span>
-          <span class="mini-job__go">Apply for this <%- icon('arrow-right') %></span>
+          <span class="mini-job__go">Start with this one <%- icon('arrow-right') %></span>
         </a>
         <% }) %>
       </div>
@@ -54,7 +54,7 @@
           <thead><tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col">Typical recruiter</th><th scope="col" class="vs__us"><%= config.siteName %></th></tr></thead>
           <tbody>
             <% [
-              ['Pay before you apply', '"Competitive pay"', 'CPM or % in writing'],
+              ['Pay before you apply', '"Competitive pay"', 'Real ranges, final offer in writing'],
               ['SAP drivers', 'Often screened out', 'Matched to carriers that say yes'],
               ['Lease purchase', 'Contract at orientation', 'Contract reviewed with you first'],
               ['Who calls you', 'Whoever is free', 'One recruiter who knows your file'],

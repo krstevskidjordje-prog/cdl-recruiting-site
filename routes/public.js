@@ -60,11 +60,10 @@ router.get('/', (req, res) => {
   );
   // Hero badges come from real active jobs, never invented averages.
   const active = db.prepare('SELECT * FROM jobs WHERE active = 1 ORDER BY featured DESC, created_at DESC').all();
-  const cpmJob = active.find((j) => j.job_type === 'cpm' && j.pay_unit === 'mile' && j.pay_min);
   const homeJob = active.find((j) => /home (weekly|daily|weekends)/i.test(j.home_time)) || active[0];
   const sapCount = active.filter((j) => j.sap_friendly).length;
   const heroChips = [
-    cpmJob && { icon: 'dollar', big: formatPay(cpmJob).amount + ' / mile', small: cpmJob.route_type + ' ' + cpmJob.equipment.toLowerCase() + ' · hiring now' },
+    { icon: 'truck', big: active.length + ' open ' + (active.length === 1 ? 'position' : 'positions'), small: 'Company & lease purchase' },
     homeJob && { icon: 'home', big: homeJob.home_time, small: homeJob.route_type + ' ' + homeJob.equipment.toLowerCase() + ' · ' + homeJob.hiring_states.split(',').slice(0, 3).join(', ').replace('ALL', 'Nationwide') },
     sapCount && { icon: 'refresh', big: sapCount + ' SAP-friendly ' + (sapCount === 1 ? 'job' : 'jobs'), small: 'Carriers that say yes' },
   ].filter(Boolean);
@@ -104,6 +103,10 @@ router.get('/apply', (req, res) => {
 const keys = (list) => list.map(([k]) => k);
 const clean = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 
+// "3,7,12" -> "3,7,12" (positive ints, unique, max 12). Used for jobs a driver saved or viewed.
+const idList = (s) => [...new Set(String(s || '').split(',').map((x) => parseInt(x, 10)).filter((n) => n > 0))].slice(0, 12).join(',');
+const jobTitles = (ids) => (ids ? db.prepare(`SELECT id, title FROM jobs WHERE id IN (${ids})`).all() : []);
+
 function validateApplication(body) {
   const v = {
     first_name: clean(body.first_name, 60),
@@ -117,6 +120,8 @@ function validateApplication(body) {
     job_pref: clean(body.job_pref, 6),
     job_id: /^\d+$/.test(body.job_id || '') ? Number(body.job_id) : null,
     tcpa_consent: body.tcpa_consent === 'yes' ? 1 : 0,
+    jobs_interested: idList(body.jobs_interested),
+    jobs_viewed: idList(body.jobs_viewed),
   };
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_path', 'referrer']) {
     v[k] = clean(body[k], 300);
@@ -143,9 +148,9 @@ router.post('/apply', formLimiter, async (req, res) => {
 
   const info = db.prepare(`INSERT INTO applications
     (first_name,last_name,phone,email,contact_method,state,experience,sap_status,job_pref,job_id,tcpa_consent,consent_text,
-     utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_path,referrer,ip,user_agent)
+     jobs_interested,jobs_viewed,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_path,referrer,ip,user_agent)
     VALUES (:first_name,:last_name,:phone,:email,:contact_method,:state,:experience,:sap_status,:job_pref,:job_id,:tcpa_consent,:consent_text,
-     :utm_source,:utm_medium,:utm_campaign,:utm_content,:utm_term,:landing_path,:referrer,:ip,:user_agent)`).run({
+     :jobs_interested,:jobs_viewed,:utm_source,:utm_medium,:utm_campaign,:utm_content,:utm_term,:landing_path,:referrer,:ip,:user_agent)`).run({
     ...v,
     consent_text: v.tcpa_consent ? TCPA_TEXT() : null,
     ip: req.ip,
@@ -162,7 +167,9 @@ router.post('/apply', formLimiter, async (req, res) => {
     ['Experience', C.label(C.EXPERIENCE, v.experience)],
     ['SAP status', C.label(C.SAP_STATUS, v.sap_status)],
     ['Job type', C.label(C.JOB_PREF, v.job_pref)],
-    ['Applied to job', job ? job.title : 'General application'],
+    ['Applied from job page', job ? job.title : 'General application'],
+    ['Interested in', jobTitles(v.jobs_interested).map((j) => j.title).join('; ') || 'None saved'],
+    ['Also viewed', jobTitles(v.jobs_viewed).map((j) => j.title).join('; ') || 'None'],
     ['Text/call consent', v.tcpa_consent ? 'Yes' : 'No'],
     ['Source', [v.utm_source, v.utm_medium, v.utm_campaign].filter(Boolean).join(' / ') || 'Direct'],
     ['Admin link', `${config.siteUrl}/admin/applications/${info.lastInsertRowid}`],

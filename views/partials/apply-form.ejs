@@ -16,7 +16,14 @@
 
   <% if (v.job_id) { %><input type="hidden" name="job_id" value="<%= v.job_id %>"><% } %>
   <% ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_path','referrer'].forEach(k => { %><input type="hidden" name="<%= k %>" value="<%= v[k] || '' %>" data-track="<%= k %>"><% }) %>
+  <input type="hidden" name="jobs_interested" value="" data-jobs-interested>
+  <input type="hidden" name="jobs_viewed" value="" data-jobs-viewed>
   <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="saved-jobs" data-saved-jobs hidden>
+    <span class="saved-jobs__label"><%- icon('heart') %> Jobs you're interested in</span>
+    <div class="saved-jobs__list" data-saved-list></div>
+    <small>Your recruiter will start with these and may suggest better fits.</small>
+  </div>
 
   <fieldset class="form-step is-active" data-step="1">
     <% if (locals.jobTitle) { %><p class="badge badge--blue" style="margin-bottom:14px"><%- icon('briefcase') %> Applying for: <%= jobTitle %></p><% } %>

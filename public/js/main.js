@@ -321,6 +321,61 @@
     runCalc();
   }
 
+  /* ---------- Interested + viewed jobs ----------
+     Drivers save jobs while browsing and the site remembers the job pages they opened.
+     Both lists ride along with the application so the recruiter knows where to start
+     the call. Stored only in this browser until the driver applies. */
+  var escHtml = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var readList = function (k) { try { var v = JSON.parse(store.get(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  var writeList = function (k, v) { store.set(k, JSON.stringify(v)); };
+
+  var viewEl = $('[data-job-view]');
+  if (viewEl) {
+    var vid = viewEl.getAttribute('data-job-view');
+    var viewed = readList('mw_viewed').filter(function (x) { return x.id !== vid; });
+    viewed.unshift({ id: vid, title: viewEl.getAttribute('data-job-title') });
+    writeList('mw_viewed', viewed.slice(0, 10));
+  }
+
+  var syncInterest = function () {
+    var saved = readList('mw_interested');
+    var ids = saved.map(function (x) { return x.id; });
+    $$('[data-interest]').forEach(function (b) {
+      var on = ids.indexOf(b.getAttribute('data-job-id')) > -1;
+      b.setAttribute('aria-pressed', String(on));
+      var label = b.querySelector('span');
+      if (label) label.textContent = on ? 'Saved' : 'Interested';
+    });
+    var dock = $('[data-interest-dock]');
+    if (dock) {
+      dock.hidden = !saved.length || location.pathname.indexOf('/apply') === 0;
+      $('[data-interest-count]', dock).textContent = saved.length + (saved.length === 1 ? ' job' : ' jobs');
+    }
+    $$('[data-jobs-interested]').forEach(function (i) { i.value = ids.join(','); });
+    $$('[data-jobs-viewed]').forEach(function (i) { i.value = readList('mw_viewed').map(function (x) { return x.id; }).join(','); });
+    $$('[data-saved-jobs]').forEach(function (box) {
+      box.hidden = !saved.length;
+      $('[data-saved-list]', box).innerHTML = saved.map(function (j) {
+        return '<span class="saved-chip">' + escHtml(j.title) + '<button type="button" data-unsave="' + escHtml(j.id) + '" aria-label="Remove ' + escHtml(j.title) + '">&times;</button></span>';
+      }).join('');
+    });
+  };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-interest]');
+    var u = e.target.closest('[data-unsave]');
+    if (!b && !u) return;
+    e.preventDefault();
+    var id = (b || u).getAttribute(b ? 'data-job-id' : 'data-unsave');
+    var saved = readList('mw_interested');
+    var at = saved.findIndex(function (x) { return x.id === id; });
+    if (at > -1) saved.splice(at, 1);
+    else if (b) saved.push({ id: id, title: b.getAttribute('data-job-title') });
+    writeList('mw_interested', saved.slice(-12));
+    syncInterest();
+  });
+  syncInterest();
+
   /* ---------- Reveal on scroll ---------- */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {
