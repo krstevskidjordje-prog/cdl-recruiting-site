@@ -1,0 +1,64 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <div class="container guide-hero">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><%- icon('chevron-right') %><span>SAP drivers</span></nav>
+        <h1>SAP-friendly CDL&#8209;A jobs. A real second chance.</h1>
+        <p class="lead">A failed or refused test doesn't have to end your career. We match drivers who completed, or are finishing, the DOT return-to-duty process with carriers that hire SAP drivers.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="/apply">Apply in 60 seconds <%- icon('arrow-right') %></a>
+          <a class="btn btn--lg" href="#sap-jobs">See SAP-friendly jobs (<%= jobs.length %>)</a>
+        </div>
+      </div>
+      <ul class="guide-facts card">
+        <li><%- icon('lock') %><div><strong>Private</strong><span>Shared only with carriers that accept SAP drivers</span></div></li>
+        <li><%- icon('dollar') %><div><strong>Free for drivers</strong><span>Carriers pay us. You never pay a fee.</span></div></li>
+        <li><%- icon('phone') %><div><strong>A real recruiter</strong><span>Usually a call back the same business day</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container guide-grid">
+      <div>
+        <span class="eyebrow">Return-to-duty</span>
+        <h2>How the SAP process works</h2>
+        <p class="lead">Five steps stand between a Clearinghouse violation and driving again. Here is what each one involves.</p>
+        <ol class="timeline">
+          <% g.sapSteps.forEach((s, i) => { %><li><span class="timeline__num"><%= i + 1 %></span><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+        </ol>
+        <p class="guide-note"><%- icon('file') %> General information about the DOT return-to-duty process (49 CFR Part 40). Your SAP has the final say on your plan.</p>
+      </div>
+      <aside class="guide-aside">
+        <div class="card guide-help">
+          <h3>How Mile Wise helps</h3>
+          <% g.sapHelp.forEach(h => { %><div class="guide-help__item"><%- icon('check-circle') %><div><strong><%= h.title %></strong><p><%= h.text %></p></div></div><% }) %>
+          <a class="btn btn--primary btn--block" href="/apply">Start my application <%- icon('arrow-right') %></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="sap-jobs">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">Hiring now</span><h2>SAP-friendly openings</h2><p class="lead">These carriers consider drivers who completed return-to-duty. Pay and home time listed up front.</p></div>
+        <a class="btn" href="/jobs?sap=1">All SAP-friendly jobs <%- icon('arrow-right') %></a>
+      </div>
+      <% if (jobs.length) { %><div class="grid grid-3"><% jobs.slice(0, 6).forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %></div>
+      <% } else { %><div class="card empty"><h3>No SAP-friendly jobs posted this week</h3><p>New seats open often. Apply once and we'll call you when one fits.</p><a class="btn btn--primary" href="/apply">Apply now</a></div><% } %>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-layout">
+      <div class="faq-intro"><span class="eyebrow">FAQ</span><h2>SAP questions drivers ask us</h2><p class="lead">Ask us anything. Your call stays confidential.</p></div>
+      <div class="faq"><% g.sapFaq.forEach((f, i) => { %><details<%= i === 0 ? ' open' : '' %>><summary><%= f.q %> <%- icon('plus') %></summary><p><%= f.a %></p></details><% }) %></div>
+    </div>
+  </section>
+
+  <%- include('partials/cta-band', { heading: "Ready to get back on the road?", text: "Tell us where you are in the SAP process. We'll only match you with carriers that will consider you." }) %>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,7 @@
+<%# Google rating badge. Renders only when real numbers are set in config / .env. %>
+<% const r = config.reviews; if (r && r.rating && r.count) { %>
+<a class="review-badge" href="<%= r.url || '#' %>" <% if (r.url) { %>target="_blank" rel="noopener"<% } %>>
+  <span class="stars" aria-hidden="true"><% for (let i = 0; i < 5; i++) { %><%- icon('star') %><% } %></span>
+  <span><b><%= r.rating %></b> on Google · <%= r.count %> reviews</span>
+</a>
+<% } %>

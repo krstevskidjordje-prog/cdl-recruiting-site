@@ -1,0 +1,19 @@
+<%# Job alert signup. Params: back (path to return to), compact %>
+<form class="card job-alert" id="job-alert" action="/job-alerts" method="post">
+  <div class="job-alert__head">
+    <span class="icon-tile"><%- icon('message') %></span>
+    <div><h3>Get new jobs first</h3><p>We'll text or email you when a matching job opens. No spam, unsubscribe any time.</p></div>
+  </div>
+  <% if (alertStatus === 'ok') { %><p class="job-alert__msg job-alert__msg--ok" role="status"><%- icon('check-circle') %> You're on the list. We'll reach out when a match opens.</p><% } %>
+  <% if (alertStatus === 'invalid') { %><p class="job-alert__msg" role="alert">Enter a mobile number or email address.</p><% } %>
+  <% if (alertStatus === 'consent') { %><p class="job-alert__msg" role="alert">To get texts, check the consent box below.</p><% } %>
+  <input type="hidden" name="back" value="<%= locals.back || path %>">
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="job-alert__row">
+    <div class="field"><label for="ja-contact">Mobile or email</label><input id="ja-contact" name="contact" type="text" required autocomplete="tel" placeholder="(555) 555-5555"></div>
+    <div class="field"><label for="ja-pref">Job type</label><select id="ja-pref" name="job_pref"><option value="both">Any</option><option value="cpm">Company (CPM)</option><option value="ltp">Lease purchase</option></select></div>
+    <div class="field"><label for="ja-state">Your state</label><select id="ja-state" name="state"><option value="">Any</option><% STATES.forEach(([k, l]) => { %><option value="<%= k %>" <%= locals.state === k ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+    <button class="btn btn--primary" type="submit">Notify me</button>
+  </div>
+  <label class="check"><input type="checkbox" name="consent" value="yes"><span>Text me job alerts from <%= config.siteName %> at this number. Msg &amp; data rates may apply. Reply STOP to opt out. Not required for email alerts.</span></label>
+</form>

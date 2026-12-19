@@ -16,6 +16,7 @@
           <li><%- icon('check') %>Dedicated account manager with weekly pipeline reporting</li>
         </ul>
         <div class="stats" style="grid-template-columns:repeat(2,1fr);max-width:460px"><% config.stats.slice(0, 2).forEach(s => { %><div class="stat"><div class="stat__value"><%= s.value %></div><div class="stat__label"><%= s.label %></div></div><% }) %></div>
+        <a class="carrier-line" href="<%= config.companyPhoneHref %>"><span class="carrier-line__icon"><%- icon('phone') %></span><span><small>Carrier line: talk to an account manager</small><%= config.companyPhone %></span></a>
       </div>
       <form class="form-card" action="/companies" method="post" novalidate id="hire">
         <div class="form-card__head"><h2>Tell us what you need</h2><p>We'll reply within one business day.</p></div>
@@ -28,6 +29,10 @@
           <div class="<%= cls('phone') %>"><label for="c_phone">Phone</label><input id="c_phone" name="phone" type="tel" required autocomplete="tel-national" value="<%= v.phone || '' %>" data-phone><%- err('phone') %></div>
         </div>
         <div class="field"><label for="service">Service needed</label><select id="service" name="service"><option value="">Select…</option><% SERVICES.forEach(o => { %><option <%= v.service === o ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+        <div class="field-row">
+          <div class="field"><label for="fleet_size">Fleet size</label><select id="fleet_size" name="fleet_size"><option value="">Select…</option><% FLEET_SIZES.forEach(o => { %><option <%= v.fleet_size === o ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+          <div class="field"><label for="hiring_area">Hiring area</label><input id="hiring_area" name="hiring_area" type="text" placeholder="e.g. Dallas terminal, OTR 48" value="<%= v.hiring_area || '' %>"></div>
+        </div>
         <div class="field">
           <span class="label">Drivers needed</span>
           <div class="choices choices--pill"><% DRIVERS_NEEDED.forEach(d => { %><label class="choice"><input type="radio" name="drivers_needed" value="<%= d %>" <%= v.drivers_needed === d ? 'checked' : '' %>><span><%= d %></span></label><% }) %></div>
@@ -54,14 +59,36 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="how-it-works">
+  <section class="section section--alt" id="empty-seat-cost">
+    <div class="container calc">
+      <div>
+        <span class="eyebrow">Empty-seat calculator</span>
+        <h2>What does an empty truck cost you?</h2>
+        <p class="lead">Every day a truck sits without a driver, it earns nothing. Put in your own numbers to see what open seats cost you while you wait to hire.</p>
+        <p class="guide-note"><%- icon('lock') %> Runs in your browser. Nothing you type here is sent anywhere.</p>
+      </div>
+      <form class="card calc__card" data-calc onsubmit="return false">
+        <div class="field"><label for="calc-trucks">Trucks without a driver</label><input id="calc-trucks" type="number" min="0" step="1" value="3" inputmode="numeric"></div>
+        <div class="field"><label for="calc-days">Days to fill a seat</label><input id="calc-days" type="number" min="0" step="1" value="30" inputmode="numeric"></div>
+        <div class="field"><label for="calc-rev">Revenue per truck per day ($)</label><input id="calc-rev" type="number" min="0" step="10" value="800" inputmode="numeric"><span class="hint">Use your own figure. 800 is only an example.</span></div>
+        <div class="calc__result" aria-live="polite">
+          <span>Revenue lost while those seats are empty</span>
+          <b data-calc-out>$72,000</b>
+          <small data-calc-note>3 trucks × 30 days × $800 a day</small>
+        </div>
+        <a class="btn btn--primary btn--block" href="#hire">Fill those seats faster <%- icon('arrow-right') %></a>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
     <div class="container">
       <div class="section-head section-head--center"><span class="eyebrow">How it works</span><h2>From open seat to new hire in three steps</h2></div>
       <%- include('partials/hiw-steps', { audience: 'companies' }) %>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--alt">
     <div class="container">
       <div class="section-head"><span class="eyebrow">Driver types</span><h2>Positions we recruit for</h2><p class="lead">From local delivery to long-haul OTR, every driver is pre-screened against your requirements before you talk to them.</p></div>
       <ul class="positions"><% POSITIONS.forEach(p => { %><li><%= p %></li><% }) %></ul>
@@ -69,14 +96,14 @@
   </section>
 
   <% if (testimonials.length) { %>
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
       <div class="section-head section-head--center"><span class="eyebrow">Carrier feedback</span><h2>What fleets say</h2></div>
       <div class="grid grid-2"><% testimonials.forEach(item => { %><%- include('partials/testimonial-card', { item }) %><% }) %></div>
     </div>
   </section>
   <% } %>
-  <section class="section" id="faq">
+  <section class="section section--alt" id="faq">
     <div class="container faq-layout">
       <div class="faq-intro">
         <span class="eyebrow">FAQ</span>

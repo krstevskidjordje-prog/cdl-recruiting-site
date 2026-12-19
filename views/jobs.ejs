@@ -65,6 +65,17 @@
           <div><h3 style="margin:0 0 4px">Don't see the right fit?</h3><p style="margin:0;color:var(--muted)">Many jobs never get posted. Apply once and we'll match you directly.</p></div>
           <a class="btn btn--primary" href="/apply">Apply in 60 seconds <%- icon('arrow-right') %></a>
         </div>
+        <div style="margin-top:24px"><%- include('partials/job-alert', { back: '/jobs', state: f.state }) %></div>
+        <% if (stateLinks.length) { %>
+        <div class="state-links">
+          <h3>Browse by state</h3>
+          <div class="state-pills"><% stateLinks.forEach(s => { %><a href="/cdl-jobs/<%= s.slug %>"><%= s.name %></a><% }) %><a href="/cdl-jobs">All states</a></div>
+        </div>
+        <% } %>
+        <div class="guide-links">
+          <a class="card card--hover guide-link" href="/sap-drivers"><span class="icon-tile"><%- icon('refresh') %></span><span><strong>Completed SAP?</strong><small>How return-to-duty works and who's hiring</small></span><%- icon('arrow-right') %></a>
+          <a class="card card--hover guide-link" href="/lease-purchase"><span class="icon-tile"><%- icon('briefcase') %></span><span><strong>Lease purchase or company?</strong><small>An honest side-by-side guide</small></span><%- icon('arrow-right') %></a>
+        </div>
       </div>
     </div>
   </section>

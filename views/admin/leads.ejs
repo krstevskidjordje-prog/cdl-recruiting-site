@@ -8,7 +8,7 @@
     <tr id="lead-<%= l.id %>">
       <td><strong><%= l.company %></strong><div class="muted"><%= formatDate(l.created_at) %></div></td>
       <td><%= l.contact_name %><div class="muted"><a href="mailto:<%= l.email %>"><%= l.email %></a> · <a href="tel:<%= l.phone %>"><%= l.phone %></a></div></td>
-      <td><%= l.drivers_needed || '—' %><div class="muted"><%= l.service || '' %></div></td>
+      <td><%= l.drivers_needed || '—' %><div class="muted"><%= [l.service, l.fleet_size, l.hiring_area].filter(Boolean).join(' · ') %></div></td>
       <td style="max-width:360px;white-space:pre-wrap"><%= l.message || '—' %></td>
       <td><form method="post" action="/admin/leads/<%= l.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><select name="status" onchange="this.form.submit()" style="min-height:36px;padding:4px 32px 4px 10px;font-size:14px"><% ['new','contacted','closed'].forEach(s => { %><option <%= l.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select></form></td>
     </tr>

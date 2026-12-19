@@ -6,7 +6,7 @@
   </div>
   <div>
     <h3><a href="/jobs/<%= job.slug %>"><%= job.title %></a></h3>
-    <div class="job-card__area"><%- icon('map-pin') %><%= job.hiring_area %></div>
+    <div class="job-card__area"><%- icon('map-pin') %><span><%= job.hiring_area %> <span class="job-card__age">· <%= ago(job.created_at) %></span></span></div>
   </div>
   <div class="job-pay">
     <span class="job-pay__amount"><%= pay.amount %></span><span class="job-pay__unit"><%= pay.unit %></span>

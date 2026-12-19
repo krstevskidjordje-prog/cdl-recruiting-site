@@ -14,7 +14,9 @@
           <li><a href="/jobs">Browse jobs</a></li>
           <li><a href="/jobs?type=cpm">Company driver jobs</a></li>
           <li><a href="/jobs?type=ltp">Lease purchase</a></li>
-          <li><a href="/jobs?sap=1">SAP-friendly jobs</a></li>
+          <li><a href="/sap-drivers">SAP-friendly jobs</a></li>
+          <li><a href="/lease-purchase">Lease purchase guide</a></li>
+          <li><a href="/cdl-jobs">Jobs by state</a></li>
         </ul>
       </div>
       <div>
@@ -41,6 +43,11 @@
     </div>
   </div>
 </footer>
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/apply">Apply now</a>
+  <a class="btn" href="/companies#hire">Hire drivers</a>
+  <a class="icon-btn" href="<%= config.phoneHref %>" aria-label="Call <%= config.phone %>"><%- icon('phone') %></a>
+</nav>
 <script src="/js/main.js" defer></script>
 </body>
 </html>

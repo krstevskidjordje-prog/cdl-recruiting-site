@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><%- icon('chevron-right') %><a href="/jobs">Jobs</a><%- icon('chevron-right') %><span>By state</span></nav>
+      <h1>CDL&#8209;A truck driving jobs by state</h1>
+      <p class="lead">Regional, dedicated and local jobs hiring in specific states, plus <%= nationwide %> nationwide OTR <%= nationwide === 1 ? 'opening' : 'openings' %> you can run from anywhere.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="state-grid">
+        <% states.forEach(s => { %>
+        <a class="card card--hover state-tile" href="/cdl-jobs/<%= s.slug %>">
+          <span class="state-tile__code"><%= s.code %></span>
+          <span><strong><%= s.name %></strong><small><%= s.count %> <%= s.count === 1 ? 'job' : 'jobs' %> incl. nationwide</small></span>
+          <%- icon('arrow-right') %>
+        </a>
+        <% }) %>
+      </div>
+      <p class="guide-note" style="margin-top:28px"><%- icon('map-pin') %> Don't see your state? Nationwide OTR jobs hire from all 48 lower states. <a href="/jobs">Browse all jobs</a> or <a href="/apply">apply once</a> and we'll match you.</p>
+    </div>
+  </section>
+  <%- include('partials/cta-band') %>
+</main>
+<%- include('partials/footer') %>

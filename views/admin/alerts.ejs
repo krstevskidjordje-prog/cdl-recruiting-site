@@ -1,0 +1,21 @@
+<%- include('_top') %>
+<div class="admin-top"><h1>Job alerts</h1><div class="actions"><a class="btn" href="/admin/alerts.csv"><%- icon('download') %> Export active (CSV)</a></div></div>
+<p style="color:var(--muted);margin:-8px 0 20px">Drivers who asked to hear about new jobs. Text subscribers gave SMS consent on the signup form.</p>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Contact</th><th>Channel</th><th>Job type</th><th>State</th><th>Signed up</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% if (!alerts.length) { %><tr><td colspan="7" class="muted">No signups yet. The form is on the job board, job pages and state pages.</td></tr><% } %>
+  <% alerts.forEach(a => { %>
+    <tr>
+      <td><a href="<%= a.channel === 'email' ? 'mailto:' + a.contact : 'tel:' + a.contact %>"><%= a.contact %></a></td>
+      <td><%= a.channel === 'email' ? 'Email' : 'Text' %><% if (a.channel === 'text') { %><div class="muted">consent: <%= a.consent ? 'yes' : 'no' %></div><% } %></td>
+      <td><%= label(JOB_PREF, a.job_pref) %></td>
+      <td><%= a.state || 'Any' %></td>
+      <td><%= formatDate(a.created_at) %></td>
+      <td><span class="status status--<%= a.active ? 'active' : 'inactive' %>"><%= a.active ? 'Active' : 'Unsubscribed' %></span></td>
+      <td><form method="post" action="/admin/alerts/<%= a.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn--sm" type="submit"><%= a.active ? 'Unsubscribe' : 'Reactivate' %></button></form></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<%- include('_bottom') %>

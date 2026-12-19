@@ -1,0 +1,38 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><%- icon('chevron-right') %><a href="/jobs">Jobs</a><%- icon('chevron-right') %><a href="/cdl-jobs">By state</a><%- icon('chevron-right') %><span><%= st.name %></span></nav>
+      <h1>CDL&#8209;A truck driving jobs in <%= st.name %></h1>
+      <p class="lead">
+        <% if (local.length) { %><%= local.length %> <%= local.length === 1 ? 'job hires' : 'jobs hire' %> <%= st.name %> drivers directly<% if (routes.length) { %> (<%= routes.join(', ').toLowerCase() %><% if (equipment.length) { %>; <%= equipment.join(', ').toLowerCase() %><% } %>)<% } %>.<% } else { %>No state-specific jobs right now.<% } %>
+        <% if (jobs.length > local.length) { %>Plus <%= jobs.length - local.length %> nationwide OTR <%= jobs.length - local.length === 1 ? 'opening' : 'openings' %> open to drivers living in <%= st.name %>.<% } %>
+        Pay and home time are listed on every job.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary btn--lg" href="/apply?state=<%= st.code %>">Get matched in <%= st.name %> <%- icon('arrow-right') %></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <% if (local.length) { %>
+        <h2 class="positions-title">Hiring in <%= st.name %></h2>
+        <div class="grid grid-3"><% local.forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %></div>
+      <% } %>
+      <% const national = jobs.filter(j => j.hiring_states === 'ALL'); if (national.length) { %>
+        <h2 class="positions-title">Nationwide jobs open to <%= st.name %> drivers</h2>
+        <div class="grid grid-3"><% national.forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %></div>
+      <% } %>
+      <div style="margin-top:40px"><%- include('partials/job-alert', { back: path, state: st.code }) %></div>
+      <% if (otherStates.length) { %>
+        <h2 class="positions-title">Other states</h2>
+        <div class="state-pills"><% otherStates.forEach(s => { %><a href="/cdl-jobs/<%= s.slug %>"><%= s.name %></a><% }) %><a href="/cdl-jobs">All states</a></div>
+      <% } %>
+    </div>
+  </section>
+  <%- include('partials/cta-band') %>
+</main>
+<%- include('partials/footer') %>

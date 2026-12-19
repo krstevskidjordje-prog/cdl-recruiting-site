@@ -85,6 +85,7 @@ router.get('/', (req, res) => {
       newApps: n("SELECT COUNT(*) n FROM applications WHERE status = 'new'"),
       apps7: n("SELECT COUNT(*) n FROM applications WHERE created_at >= datetime('now','-7 days')"),
       leads: n("SELECT COUNT(*) n FROM company_leads WHERE status = 'new'"),
+      alerts: n('SELECT COUNT(*) n FROM job_alerts WHERE active = 1'),
       jobs: n('SELECT COUNT(*) n FROM jobs WHERE active = 1'),
       posts: n('SELECT COUNT(*) n FROM posts WHERE published = 1'),
     },
@@ -150,6 +151,22 @@ router.post('/leads/:id', (req, res) => {
   const status = ['new', 'contacted', 'closed'].includes(req.body.status) ? req.body.status : 'new';
   db.prepare('UPDATE company_leads SET status = ? WHERE id = ?').run(status, req.params.id);
   res.redirect('/admin/leads#lead-' + req.params.id);
+});
+
+// ---------- Job alert signups ----------
+router.get('/alerts', (req, res) => {
+  res.render('admin/alerts', { title: 'Job alerts', alerts: db.prepare('SELECT * FROM job_alerts ORDER BY id DESC LIMIT 1000').all() });
+});
+
+router.get('/alerts.csv', (req, res) => {
+  const rows = db.prepare('SELECT * FROM job_alerts WHERE active = 1 ORDER BY id DESC').all();
+  const cols = ['id', 'created_at', 'contact', 'channel', 'job_pref', 'state', 'consent'];
+  res.attachment('job-alerts.csv').type('text/csv').send([cols.join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n'));
+});
+
+router.post('/alerts/:id/toggle', (req, res) => {
+  db.prepare('UPDATE job_alerts SET active = 1 - active WHERE id = ?').run(req.params.id);
+  res.redirect('/admin/alerts');
 });
 
 // ---------- Jobs ----------

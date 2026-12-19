@@ -19,8 +19,18 @@ module.exports = {
   siteUrl: (env.SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   phone,
   phoneHref: 'tel:+1' + phone.replace(/\D/g, '').slice(-10),
+  smsHref: 'sms:+1' + phone.replace(/\D/g, '').slice(-10),
   email: env.CONTACT_EMAIL || 'drivers@example.com', // PLACEHOLDER
   companyEmail: env.COMPANY_CONTACT_EMAIL || 'carriers@example.com', // PLACEHOLDER
+  companyPhone: env.COMPANY_PHONE || '(555) 010-0188', // PLACEHOLDER: carrier line
+  companyPhoneHref: 'tel:+1' + (env.COMPANY_PHONE || '(555) 010-0188').replace(/\D/g, '').slice(-10),
+
+  // Google review badge. Stays hidden until you fill these in with your real numbers.
+  reviews: {
+    rating: env.GOOGLE_RATING || '',        // e.g. 4.9
+    count: env.GOOGLE_REVIEW_COUNT || '',   // e.g. 127
+    url: env.GOOGLE_REVIEWS_URL || '',
+  },
 
   socials: {
     instagram: env.INSTAGRAM_URL || 'https://www.instagram.com/',

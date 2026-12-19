@@ -5,9 +5,37 @@ const config = require('../config');
 const C = require('../lib/constants');
 const { notify } = require('../lib/mailer');
 const FAQS = require('../lib/faqs');
+
+// State slug helpers for /cdl-jobs/<state> pages
+const stateSlug = (name) => name.toLowerCase().replace(/[^a-z]+/g, '-');
+const STATE_BY_SLUG = Object.fromEntries(C.STATES.map(([code, name]) => [stateSlug(name), { code, name, slug: stateSlug(name) }]));
+const STATE_BY_CODE = Object.fromEntries(C.STATES.map(([code, name]) => [code, { code, name, slug: stateSlug(name) }]));
+// States that at least one active job names explicitly (nationwide jobs show on every state page,
+// but a state only gets its own page when it has a job of its own, so pages are never empty copies).
+const statesWithJobs = () => {
+  const set = new Set();
+  db.prepare("SELECT hiring_states FROM jobs WHERE active = 1 AND hiring_states != 'ALL'").all()
+    .forEach((r) => r.hiring_states.split(',').forEach((s) => s && set.add(s)));
+  return [...set].map((c) => STATE_BY_CODE[c]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+};
+const jobsInState = (code) => db.prepare(`SELECT * FROM jobs WHERE active = 1 AND (hiring_states = 'ALL' OR (',' || hiring_states || ',') LIKE ?)
+  ORDER BY (hiring_states = 'ALL') ASC, featured DESC, created_at DESC`).all(`%,${code},%`);
+const orgJsonLd = () => ({
+  '@context': 'https://schema.org', '@type': 'EmploymentAgency',
+  name: config.siteName, url: config.siteUrl, telephone: config.phone, email: config.email,
+  logo: config.siteUrl + '/img/favicon.svg', image: config.siteUrl + '/img/og-default.png',
+  areaServed: { '@type': 'Country', name: 'United States' },
+  sameAs: Object.values(config.socials),
+});
 const { formatPay, lines, md } = require('../lib/helpers');
 
 const router = express.Router();
+
+// Result of a job-alert signup, shown next to the signup form
+router.use((req, res, next) => {
+  res.locals.alertStatus = ['ok', 'invalid', 'consent'].includes(req.query.alert) ? req.query.alert : '';
+  next();
+});
 
 const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -35,11 +63,7 @@ router.get('/', (req, res) => {
     description: 'Free CDL-A job matching for truck drivers and pre-screened drivers for carriers. Company (CPM) and lease-purchase jobs nationwide, including SAP-friendly carriers.',
     jobs, jobCount, equipmentCounts, faqs: FAQS, testimonials: featuredTestimonials(3),
     jsonLd: [
-      {
-        '@context': 'https://schema.org', '@type': 'Organization',
-        name: config.siteName, url: config.siteUrl, telephone: config.phone, email: config.email,
-        sameAs: Object.values(config.socials),
-      },
+      orgJsonLd(),
       {
         '@context': 'https://schema.org', '@type': 'FAQPage',
         mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -62,6 +86,7 @@ router.get('/apply', (req, res) => {
   const values = {};
   if (['cpm', 'ltp', 'both'].includes(req.query.type)) values.job_pref = req.query.type;
   if (req.query.job && /^\d+$/.test(req.query.job)) values.job_id = req.query.job;
+  if (STATE_BY_CODE[String(req.query.state || '').toUpperCase()]) values.state = String(req.query.state).toUpperCase();
   renderApply(res, { values });
 });
 
@@ -171,7 +196,7 @@ router.get('/jobs', (req, res) => {
   res.render('jobs', {
     title: 'CDL-A Truck Driving Jobs: Company & Lease Purchase | ' + config.siteName,
     description: 'Browse CDL-A truck driving jobs nationwide: OTR, regional, dedicated and local. Company CPM and lease-purchase roles, including SAP-friendly carriers.',
-    jobs, f, anyFilter,
+    jobs, f, anyFilter, stateLinks: statesWithJobs(),
   });
 });
 
@@ -271,6 +296,8 @@ router.post('/companies', formLimiter, (req, res) => {
     phone: clean(req.body.phone, 30),
     drivers_needed: C.DRIVERS_NEEDED.includes(req.body.drivers_needed) ? req.body.drivers_needed : '',
     service: C.SERVICES.includes(req.body.service) ? req.body.service : '',
+    fleet_size: C.FLEET_SIZES.includes(req.body.fleet_size) ? req.body.fleet_size : '',
+    hiring_area: clean(req.body.hiring_area, 120),
     message: clean(req.body.message, 2000),
   };
   const e = {};
@@ -280,14 +307,85 @@ router.post('/companies', formLimiter, (req, res) => {
   if (v.phone.replace(/\D/g, '').length < 10) e.phone = 'Enter a 10-digit phone number.';
   if (Object.keys(e).length) return renderCompanies(res, { values: v, errors: e, status: 422 });
 
-  const info = db.prepare('INSERT INTO company_leads (company,contact_name,email,phone,drivers_needed,service,message,ip) VALUES (:company,:contact_name,:email,:phone,:drivers_needed,:service,:message,:ip)')
+  const info = db.prepare('INSERT INTO company_leads (company,contact_name,email,phone,drivers_needed,service,fleet_size,hiring_area,message,ip) VALUES (:company,:contact_name,:email,:phone,:drivers_needed,:service,:fleet_size,:hiring_area,:message,:ip)')
     .run({ ...v, ip: req.ip });
   notify(`New carrier inquiry: ${v.company}`, [
     ['Company', v.company], ['Contact', v.contact_name], ['Email', v.email], ['Phone', v.phone],
-    ['Service needed', v.service || 'Not specified'], ['Drivers needed', v.drivers_needed || 'Not specified'], ['Message', v.message],
+    ['Service needed', v.service || 'Not specified'], ['Fleet size', v.fleet_size || 'Not specified'], ['Hiring area', v.hiring_area || 'Not specified'], ['Drivers needed', v.drivers_needed || 'Not specified'], ['Message', v.message],
     ['Admin link', `${config.siteUrl}/admin/leads#lead-${info.lastInsertRowid}`],
   ], v.email);
   res.redirect(303, '/thank-you?from=company');
+});
+
+// ---------- Driver guides (SAP, lease purchase) ----------
+router.get('/sap-drivers', (req, res) => {
+  const jobs = db.prepare('SELECT * FROM jobs WHERE active = 1 AND sap_friendly = 1 ORDER BY featured DESC, created_at DESC').all();
+  res.render('sap-drivers', {
+    title: 'SAP-Friendly CDL-A Jobs & Return-to-Duty Guide | ' + config.siteName,
+    description: 'Completed or finishing the DOT SAP program? See SAP-friendly CDL-A jobs and how return-to-duty works. Free help from real recruiters.',
+    jobs, g: require('../lib/guides'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: require('../lib/guides').sapFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  });
+});
+
+router.get('/lease-purchase', (req, res) => {
+  const jobs = db.prepare("SELECT * FROM jobs WHERE active = 1 AND job_type = 'ltp' ORDER BY featured DESC, created_at DESC").all();
+  res.render('lease-purchase', {
+    title: 'Lease Purchase vs Company Driver: An Honest Guide | ' + config.siteName,
+    description: 'How CDL-A lease-purchase programs really work, what to check before you sign, and how they compare with company (CPM) jobs. Plus current lease-purchase openings.',
+    jobs, g: require('../lib/guides'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: require('../lib/guides').ltpFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  });
+});
+
+// ---------- State job pages ----------
+router.get('/cdl-jobs', (req, res) => {
+  const states = statesWithJobs().map((s) => ({ ...s, count: jobsInState(s.code).length }));
+  res.render('state-index', {
+    title: 'CDL-A Truck Driving Jobs by State | ' + config.siteName,
+    description: 'Find CDL-A company and lease-purchase truck driving jobs by state, plus nationwide OTR openings you can run from anywhere.',
+    states, nationwide: db.prepare("SELECT COUNT(*) n FROM jobs WHERE active = 1 AND hiring_states = 'ALL'").get().n,
+  });
+});
+
+router.get('/cdl-jobs/:state', (req, res, next) => {
+  const st = STATE_BY_SLUG[req.params.state];
+  if (!st) return next();
+  const has = statesWithJobs().some((s) => s.code === st.code);
+  const jobs = jobsInState(st.code);
+  const local = jobs.filter((j) => j.hiring_states !== 'ALL');
+  const routes = [...new Set(local.map((j) => j.route_type))];
+  const equipment = [...new Set(local.map((j) => j.equipment))];
+  res.render('state-jobs', {
+    title: `CDL-A Truck Driving Jobs in ${st.name} | ${config.siteName}`,
+    description: `${local.length ? local.length + ' CDL-A job' + (local.length === 1 ? '' : 's') + ' hiring in ' + st.name : 'CDL-A jobs open to ' + st.name + ' drivers'}${jobs.length > local.length ? ', plus nationwide OTR openings' : ''}. Company and lease-purchase roles with pay and home time listed. Apply in 60 seconds.`,
+    noindex: !has, st, jobs, local, routes, equipment, otherStates: statesWithJobs().filter((s) => s.code !== st.code),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Jobs', item: config.siteUrl + '/jobs' },
+      { '@type': 'ListItem', position: 2, name: 'By state', item: config.siteUrl + '/cdl-jobs' },
+      { '@type': 'ListItem', position: 3, name: st.name, item: config.siteUrl + '/cdl-jobs/' + st.slug },
+    ] },
+  });
+});
+
+// ---------- Job alerts ----------
+router.post('/job-alerts', formLimiter, (req, res) => {
+  const back = /^\/[\w\-/]*$/.test(req.body.back || '') ? req.body.back : '/jobs';
+  if (req.body.website) return res.redirect(303, back + '?alert=ok#job-alert');
+  const contact = clean(req.body.contact, 120);
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+  const isPhone = contact.replace(/\D/g, '').length >= 10;
+  if (!isEmail && !isPhone) return res.redirect(303, back + '?alert=invalid#job-alert');
+  const v = {
+    contact, channel: isEmail ? 'email' : 'text',
+    job_pref: ['cpm', 'ltp', 'both'].includes(req.body.job_pref) ? req.body.job_pref : 'both',
+    state: STATE_BY_CODE[String(req.body.state || '').toUpperCase()] ? String(req.body.state).toUpperCase() : '',
+    consent: req.body.consent === 'yes' ? 1 : 0,
+  };
+  if (v.channel === 'text' && !v.consent) return res.redirect(303, back + '?alert=consent#job-alert');
+  db.prepare('INSERT INTO job_alerts (contact, channel, job_pref, state, consent, ip) VALUES (:contact,:channel,:job_pref,:state,:consent,:ip)').run({ ...v, ip: req.ip });
+  notify('New job alert signup', [['Contact', v.contact], ['Channel', v.channel], ['Job type', C.label(C.JOB_PREF, v.job_pref)], ['State', v.state || 'Any']]);
+  res.redirect(303, back + '?alert=ok#job-alert');
 });
 
 // ---------- Legal ----------
@@ -301,10 +399,11 @@ router.get('/robots.txt', (req, res) => {
 
 router.get('/sitemap.xml', (req, res) => {
   const u = (loc, lastmod) => `<url><loc>${config.siteUrl}${loc}</loc>${lastmod ? `<lastmod>${String(lastmod).slice(0, 10)}</lastmod>` : ''}</url>`;
-  const pages = ['/', '/apply', '/about', '/jobs', '/blog', '/testimonials', '/companies', '/privacy', '/terms'].map((p) => u(p));
+  const pages = ['/', '/apply', '/about', '/jobs', '/cdl-jobs', '/sap-drivers', '/lease-purchase', '/blog', '/testimonials', '/companies', '/privacy', '/terms'].map((p) => u(p));
+  const states = statesWithJobs().map((s) => u('/cdl-jobs/' + s.slug));
   const jobs = db.prepare('SELECT slug, updated_at FROM jobs WHERE active = 1').all().map((j) => u('/jobs/' + j.slug, j.updated_at));
   const posts = db.prepare('SELECT slug, updated_at FROM posts WHERE published = 1').all().map((p) => u('/blog/' + p.slug, p.updated_at));
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...jobs, ...posts].join('')}</urlset>`);
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...states, ...jobs, ...posts].join('')}</urlset>`);
 });
 
 module.exports = router;

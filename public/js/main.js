@@ -307,6 +307,20 @@
     });
   }
 
+  /* ---------- For Companies: empty-seat cost calculator ---------- */
+  var calc = $('[data-calc]');
+  if (calc) {
+    var num = function (id) { var v = parseFloat(($('#' + id, calc) || {}).value); return isFinite(v) && v > 0 ? v : 0; };
+    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    var runCalc = function () {
+      var t = num('calc-trucks'), d = num('calc-days'), r = num('calc-rev');
+      $('[data-calc-out]', calc).textContent = money(t * d * r);
+      $('[data-calc-note]', calc).textContent = t + (t === 1 ? ' truck' : ' trucks') + ' \u00d7 ' + d + (d === 1 ? ' day' : ' days') + ' \u00d7 ' + money(r) + ' a day';
+    };
+    calc.addEventListener('input', runCalc);
+    runCalc();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {

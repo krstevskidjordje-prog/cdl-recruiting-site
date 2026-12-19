@@ -1,0 +1,71 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="page-hero dot-grid">
+    <div class="container guide-hero">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><%- icon('chevron-right') %><span>Lease purchase</span></nav>
+        <h1>Lease purchase vs. company driver: the honest guide</h1>
+        <p class="lead">Lease purchase can pay more, or cost you. It comes down to the contract and the miles. Here's how it works, what to check before you sign, and current openings.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="/apply?type=ltp">Talk to a recruiter <%- icon('arrow-right') %></a>
+          <a class="btn btn--lg" href="#ltp-jobs">See lease-purchase jobs (<%= jobs.length %>)</a>
+        </div>
+      </div>
+      <ul class="guide-facts card">
+        <li><%- icon('eye') %><div><strong>Contract up front</strong><span>We show you the numbers before orientation</span></div></li>
+        <li><%- icon('file') %><div><strong>Real settlements</strong><span>Ask to see what current drivers actually take home</span></div></li>
+        <li><%- icon('dollar') %><div><strong>Free for drivers</strong><span>Carriers pay us, never you</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Side by side</span><h2>Company (CPM) vs. lease purchase</h2></div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead><tr><th scope="col"></th><th scope="col"><%- icon('truck') %> Company driver (CPM)</th><th scope="col"><%- icon('briefcase') %> Lease purchase</th></tr></thead>
+          <tbody><% g.ltpCompare.forEach(([k, a, b]) => { %><tr><th scope="row"><%= k %></th><td><%= a %></td><td><%= b %></td></tr><% }) %></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container grid grid-2 guide-lists">
+      <div class="card">
+        <span class="icon-tile"><%- icon('check-circle') %></span>
+        <h2>Get these in writing before you sign</h2>
+        <ul class="check-list"><% g.ltpChecklist.forEach(c => { %><li><%- icon('check') %><span><%= c %></span></li><% }) %></ul>
+      </div>
+      <div class="card card--warn">
+        <span class="icon-tile"><%- icon('shield') %></span>
+        <h2>Red flags that mean walk away</h2>
+        <ul class="check-list"><% g.ltpRedFlags.forEach(c => { %><li><%- icon('close') %><span><%= c %></span></li><% }) %></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ltp-jobs">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">Hiring now</span><h2>Lease-purchase openings</h2><p class="lead">Programs we've reviewed. Ask your recruiter for the full contract and settlement examples.</p></div>
+        <a class="btn" href="/jobs?type=ltp">All lease-purchase jobs <%- icon('arrow-right') %></a>
+      </div>
+      <% if (jobs.length) { %><div class="grid grid-3"><% jobs.slice(0, 6).forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %></div>
+      <% } else { %><div class="card empty"><h3>No lease programs posted right now</h3><p>Apply and we'll call you when one opens.</p><a class="btn btn--primary" href="/apply?type=ltp">Apply now</a></div><% } %>
+      <p class="guide-note" style="margin-top:24px"><%- icon('file') %> General information, not financial or legal advice. Always read the full lease before signing.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container faq-layout">
+      <div class="faq-intro"><span class="eyebrow">FAQ</span><h2>Lease-purchase questions</h2><p class="lead">Still deciding? A recruiter can walk you through both options with real numbers.</p></div>
+      <div class="faq"><% g.ltpFaq.forEach((f, i) => { %><details<%= i === 0 ? ' open' : '' %>><summary><%= f.q %> <%- icon('plus') %></summary><p><%= f.a %></p></details><% }) %></div>
+    </div>
+  </section>
+
+  <%- include('partials/cta-band', { heading: 'Want to compare both options?', text: "Pick \"Open to both\" on the application and a recruiter will lay out company and lease offers side by side." }) %>
+</main>
+<%- include('partials/footer') %>
