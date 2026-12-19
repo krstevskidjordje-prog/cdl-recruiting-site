@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing · Concept A · Form First</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --navy:#0b2d56;--navy-deep:#0a2240;--navy-ink:#071a33;--orange:#e67e22;--orange-dk:#c8661a;--cream:#f5e9d7;
+  --bg:#fffdfa;--bg-alt:#fef8f2;--surface:#fff;--ink:#1e2b3c;--ink-2:#33415a;--muted:#5f6876;--line:#efe8df;--line-strong:#e1d5c6;
+  --soft:#fef2e7;--green:#10875a;--green-soft:#dff3ea;
+  --display:'Montserrat',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0 0 .5em;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+.icon{width:1.2em;height:1.2em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mark__m{fill:var(--m,var(--navy))}.mark__lane1{fill:var(--l1,var(--navy))}.mark__lane2{fill:var(--l2,var(--orange))}
+.mark__gap{fill:none;stroke:var(--gap,var(--bg));stroke-width:5;stroke-linejoin:round}.mark__dash{fill:none;stroke:var(--d,#fff);stroke-width:1.7;stroke-dasharray:5.5 4}
+.logo{display:flex;align-items:center;gap:12px;color:var(--navy);text-decoration:none}
+.logo svg{width:52px;height:auto}.logo .div{width:1.5px;height:36px;background:currentColor}
+.logo b{display:block;font:700 21px/1 var(--display);letter-spacing:.03em;white-space:nowrap}.logo small{display:block;white-space:nowrap;font:600 8px/1 var(--display);letter-spacing:.2em;margin-top:6px}
+.logo--light{color:var(--cream);--m:var(--cream);--l1:var(--cream);--d:var(--navy-deep);--gap:var(--navy-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px/1 var(--body);text-decoration:none;border:1.5px solid var(--navy);color:var(--navy);background:transparent;white-space:nowrap}
+.btn .icon{width:18px;height:18px}
+.btn--o{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 10px 22px -10px rgba(230,126,34,.8)}
+.btn--n{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn--light{border-color:rgba(245,233,215,.6);color:var(--cream)}
+.btn--lg{min-height:56px;padding:0 28px;font-size:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--orange)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.4 var(--body);background:var(--soft);color:var(--navy)}
+.badge .icon{width:13px;height:13px}.badge--g{background:var(--green-soft);color:var(--green)}.badge--n{background:var(--navy);color:#fff}
+.stars{display:inline-flex;gap:2px;color:#f5a524}.stars .icon{width:15px;height:15px;fill:currentColor;stroke:none}
+.concept-tag{position:fixed;left:16px;bottom:16px;z-index:99;background:var(--navy-ink);color:#fff;font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:8px;opacity:.9}
+@media(max-width:600px){.concept-tag{display:none}}
+
+/* Landing A: ads/email traffic. One goal: the application. No main nav. */
+header.h{background:#fff;border-bottom:1px solid var(--line)}header.h .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.call{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}.call i{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--orange-dk);display:grid;place-items:center}
+.call small{display:block;color:var(--muted);font-size:12px}.call b{font:700 18px var(--display)}
+.hero{background:linear-gradient(180deg,var(--bg-alt),var(--bg));padding:56px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:start}
+.hero h1{font-size:54px;font-weight:800;letter-spacing:-.03em;margin:18px 0 18px}.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:32em}
+.ben{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px}
+.ben li{display:flex;gap:14px;align-items:flex-start}.ben .ic{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--orange-dk);flex:none}
+.ben b{display:block;color:var(--navy);font-family:var(--display)}.ben span{color:var(--muted);font-size:15px}
+.trust{display:flex;align-items:center;gap:16px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;max-width:520px}
+.trust .avatars{display:flex}.trust .avatars i{width:36px;height:36px;border-radius:50%;border:2px solid #fff;margin-left:-10px;display:grid;place-items:center;font:700 12px var(--display);color:#fff;font-style:normal}.trust .avatars i:first-child{margin-left:0}
+.trust b{color:var(--navy)}.trust small{display:block;color:var(--muted)}
+.form{background:#fff;border-radius:26px;box-shadow:0 40px 80px -36px rgba(11,45,86,.45);border:1px solid var(--line);overflow:hidden;position:sticky;top:20px}
+.form__top{background:var(--navy);color:var(--cream);padding:22px 28px}
+.form__top h2{color:#fff;font-size:24px;margin:0 0 4px}.form__top p{margin:0;color:#c9d3e2;font-size:14px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:14px;font:600 12.5px var(--body);color:#c9d3e2}.prog i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.18);position:relative}.prog i::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--orange);border-radius:9px}
+.form__body{padding:24px 28px 26px}
+.lbl{font:600 14px var(--body);color:var(--ink-2);margin:0 0 8px;display:block}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.opt{border:1.5px solid var(--line-strong);border-radius:14px;padding:14px 12px;text-align:center;font-weight:700;color:var(--navy);font-size:14px}
+.opt .icon{width:26px;height:26px;display:block;margin:0 auto 8px;color:var(--orange-dk)}.opt small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.opt.on{border-color:var(--orange);background:var(--soft);box-shadow:inset 0 0 0 1px var(--orange)}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.in{border:1.5px solid var(--line-strong);border-radius:12px;padding:13px 14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;font-size:15px;background:#fffcf9}
+.in.v{color:var(--ink);font-weight:500}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 18px}
+.form .btn--o{width:100%;min-height:56px;font-size:17px}
+.secure{display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:12.5px;color:var(--muted)}.secure span{display:inline-flex;gap:5px;align-items:center}.secure .icon{width:14px;height:14px;color:var(--green)}
+section.s{padding:84px 0}.s--alt{background:var(--bg-alt)}
+.center{text-align:center;max-width:720px;margin:0 auto 40px}.center h2{font-size:40px;margin-top:14px}.center p{color:var(--muted)}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.job{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:10px}
+.job h3{font-size:17px;margin:0}.job .pay{font:800 26px/1 var(--display);color:var(--navy)}.job .pay small{font:600 13px var(--body);color:var(--muted)}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px}.job .go{font-weight:700;color:var(--orange-dk);display:flex;gap:6px;align-items:center}
+.vs{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;max-width:920px;margin:0 auto}
+.vs div{padding:16px 22px;border-bottom:1px solid var(--line);font-size:15px;display:flex;align-items:center;gap:8px}
+.vs .h{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--bg-alt)}
+.vs .h.us{background:var(--navy);color:#fff}.vs .us{background:#fffaf4;font-weight:600;color:var(--navy)}
+.vs .icon{width:18px;height:18px}.vs .y{color:var(--green)}.vs .n{color:#c43131}
+.vs div:nth-last-child(-n+3){border-bottom:0}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:0 auto}
+.vid{border-radius:22px;min-height:340px;background:linear-gradient(160deg,#c8661a,#0b2d56 70%);position:relative;display:flex;align-items:flex-end;padding:24px;color:#fff}
+.vid .p{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy)}.vid .p .icon{width:28px;height:28px;margin-left:4px}
+.vid b{font:700 21px/1.3 var(--display)}.vid small{display:block;margin-top:8px;color:#e9eef5}
+.qs{display:grid;gap:14px}.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}.q p{margin:8px 0 12px}.q small{color:var(--muted)}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.faq div{background:#fff;border:1px solid var(--line-strong);border-radius:16px;padding:18px 22px;font:600 16px var(--display);color:var(--navy);display:flex;justify-content:space-between}
+.end{background:var(--navy);color:var(--cream);text-align:center;padding:72px 0}.end h2{color:#fff;font-size:40px}.end p{color:#c9d3e2;margin-bottom:26px}
+footer{padding:24px 0;font-size:13px;color:var(--muted);text-align:center}
+.sticky{display:none}
+@media(max-width:900px){
+  header.h .wrap{height:64px}.call small,.call b{display:none}.logo svg{width:42px}.logo b{font-size:17px}.logo small{font-size:6.6px}
+  .hero{padding:20px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:22px}.hero h1{font-size:32px;margin:10px 0 8px}.hero .lead{font-size:15.5px;margin:0}
+  .hero .copy .ben,.hero .copy .trust{display:none}.form{position:static}.form__body{padding:20px}
+  .opts{gap:6px}.opt{padding:12px 6px;font-size:13px}
+  section.s{padding:56px 0}.center h2,.end h2{font-size:28px}.jobs,.tw{grid-template-columns:1fr}
+  .vs{grid-template-columns:1.2fr 1fr 1fr;font-size:13px}.vs div{padding:12px 10px;font-size:13px}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;padding:10px 12px;background:rgba(255,253,250,.95);border-top:1px solid var(--line);gap:8px;z-index:30}.sticky .btn{flex:1}
+  body{padding-bottom:70px}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15.5 3H14a4.5 4.5 0 0 0-4.5 4.5V10H7v3.6h2.5V21h3.7v-7.4h2.9l.5-3.6h-3.4V7.8c0-.6.4-1 1-1h2.3V3z"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M15.5 2.5c.4 2.5 2 4.1 4.8 4.4v3.3a8.2 8.2 0 0 1-4.7-1.5v6.2a5.9 5.9 0 1 1-5.9-5.9h.5v3.4a2.6 2.6 0 1 0 2 2.5V2.5z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/></symbol>
+<symbol id="i-road" viewBox="0 0 24 24"><path d="M5 21 10 3M19 21 14 3M12 5v2M12 11v2M12 17v2"/></symbol>
+</defs></svg>
+
+<header class="h"><div class="wrap">
+  <a class="logo" href="#"><svg class="mark" viewBox="0 0 127 74" aria-hidden="true" focusable="false">
+  <path class="mark__m" d="M0 72 24.5 2H47l16 27.5L79.5 2H107l14 70H93.5L85.5 36 63 55 43 36 28 72z"/>
+  <path class="mark__gap" d="M-4 74 Q50 36 126 18 Q81 50 54 76"/>
+  <path class="mark__lane1" d="M-1 73 Q50 37 126 18 Q66 45 28.5 73z"/>
+  <path class="mark__lane2" d="M33 73 Q69 47.5 126 18 Q81 51 52 73z"/>
+  <path class="mark__dash" d="M13.5 71.5 Q58 43 120 19.8"/>
+</svg>
+<span class="div"></span><span><b>MILE WISE</b><small>TRUCK DRIVER RECRUITMENT</small></span></a>
+  <a class="call" href="#"><i><svg class="icon"><use href="#i-phone"/></svg></i><span><small>Call or text a recruiter</small><b>(555) 010-0199</b></span></a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <span class="eyebrow">CDL-A drivers · Hiring this week</span>
+    <h1>Get a CDL-A offer with <em>the pay in writing.</em></h1>
+    <p class="lead">One 60-second form. A real recruiter calls you with company or lease-purchase jobs that match your pay, lanes and home time.</p>
+    <ul class="ben">
+      <li><span class="ic"><svg class="icon"><use href="#i-dollar"/></svg></span><span><b>Real numbers first</b><span>CPM or percentage, weekly miles and home time before you talk to a carrier.</span></span></li>
+      <li><span class="ic"><svg class="icon"><use href="#i-refresh"/></svg></span><span><b>SAP drivers welcome</b><span>We work with carriers that hire drivers who completed SAP.</span></span></li>
+      <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>100% free, no résumé</b><span>Carriers pay us. You never pay a fee.</span></span></li>
+    </ul>
+    <div class="trust"><span class="avatars"><i style="background:#c8661a">MR</i><i style="background:#12345f">DT</i><i style="background:#10875a">JL</i><i style="background:#5f6876">+</i></span><span><b>4.9 ★ from 127 drivers</b> <small>1,200+ placed · avg. first offer in 48 hrs (example figures)</small></span></div>
+  </div>
+  <div class="form">
+    <div class="form__top"><h2>Get matched in 60 seconds</h2><p>Step 1: what you're looking for</p><div class="prog">Step 1 of 2<i></i></div></div>
+    <div class="form__body">
+      <span class="lbl">What kind of job do you want?</span>
+      <div class="opts"><div class="opt on"><svg class="icon"><use href="#i-truck"/></svg>Company<small>Paid per mile</small></div><div class="opt"><svg class="icon"><use href="#i-briefcase"/></svg>Lease<small>Own your truck</small></div><div class="opt"><svg class="icon"><use href="#i-route"/></svg>Both<small>Show me all</small></div></div>
+      <div class="sel"><div><span class="lbl">CDL-A experience</span><div class="in v">2–5 years <svg class="icon"><use href="#i-chevron-right"/></svg></div></div><div><span class="lbl">Your state</span><div class="in">Select… <svg class="icon"><use href="#i-chevron-right"/></svg></div></div></div>
+      <span class="lbl">SAP status</span><div class="in">Select… <svg class="icon"><use href="#i-chevron-right"/></svg></div>
+      <p class="hint">Be honest here. We match you only with carriers that accept your status.</p>
+      <a class="btn btn--o" href="#">Continue <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      <div class="secure"><span><svg class="icon"><use href="#i-lock"/></svg> Private</span><span><svg class="icon"><use href="#i-check-circle"/></svg> No fees</span><span><svg class="icon"><use href="#i-clock"/></svg> 60 seconds</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="center"><span class="eyebrow">Hiring this week</span><h2>A taste of what's open</h2><p>Your recruiter will show you more that never get posted.</p></div>
+  <div class="jobs">
+    <div class="job"><span class="meta"><span class="badge">Company · CPM</span><span class="badge badge--g">SAP-friendly</span></span><h3>OTR Reefer</h3><div class="pay">$0.70–0.80 <small>/ mile</small></div><span class="meta"><span class="badge" style="background:#fff;border:1px solid var(--line)">Home every 2–3 wks</span><span class="badge" style="background:#fff;border:1px solid var(--line)">Nationwide</span></span><span class="go">Apply for this <svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+    <div class="job"><span class="meta"><span class="badge">Company · CPM</span></span><h3>Regional Dry Van</h3><div class="pay">$0.68–0.74 <small>/ mile</small></div><span class="meta"><span class="badge" style="background:#fff;border:1px solid var(--line)">Home weekly</span><span class="badge" style="background:#fff;border:1px solid var(--line)">TX · OK · AR</span></span><span class="go">Apply for this <svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+    <div class="job"><span class="meta"><span class="badge" style="background:#fbe1c8">Lease purchase</span><span class="badge badge--g">SAP-friendly</span></span><h3>No Money Down Lease</h3><div class="pay">68–72% <small>of linehaul</small></div><span class="meta"><span class="badge" style="background:#fff;border:1px solid var(--line)">You choose home time</span><span class="badge" style="background:#fff;border:1px solid var(--line)">Nationwide</span></span><span class="go">Apply for this <svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+  </div>
+</div></section>
+
+<section class="s s--alt"><div class="wrap">
+  <div class="center"><span class="eyebrow">Why drivers switch</span><h2>Not your average recruiter</h2></div>
+  <div class="vs">
+    <div class="h"></div><div class="h">Typical recruiter</div><div class="h us">Mile Wise</div>
+    <div>Pay before you apply</div><div><svg class="icon"><use href="#i-close"/></svg><span class="n"></span> "Competitive pay"</div><div class="us"><span class="y"><svg class="icon"><use href="#i-check"/></svg></span> CPM / % in writing</div>
+    <div>SAP drivers</div><div><svg class="icon"><use href="#i-close"/></svg> Screened out</div><div class="us"><span class="y"><svg class="icon"><use href="#i-check"/></svg></span> Matched to carriers that say yes</div>
+    <div>Lease purchase</div><div><svg class="icon"><use href="#i-close"/></svg> Sign at orientation</div><div class="us"><span class="y"><svg class="icon"><use href="#i-check"/></svg></span> Contract reviewed first</div>
+    <div>Who calls you</div><div><svg class="icon"><use href="#i-close"/></svg> Call center</div><div class="us"><span class="y"><svg class="icon"><use href="#i-check"/></svg></span> One named recruiter</div>
+    <div>Cost to you</div><div>Free</div><div class="us"><span class="y"><svg class="icon"><use href="#i-check"/></svg></span> Free, always</div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="tw">
+    <div class="vid"><span class="p"><svg class="icon"><use href="#i-play"/></svg></span><div><b>“I told them I needed weekends home. They listened.”</b><small>Marcus R. · Regional dry van · 0:42</small></div></div>
+    <div class="qs">
+      <div class="q"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><p>After SAP, most recruiters stopped calling back. This team found me a carrier that gave me a fair shot.</p><small>Jason L. · OTR reefer</small></div>
+      <div class="q"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><p>They walked me through the lease numbers line by line. No surprises on my first settlement.</p><small>Darnell T. · Lease purchase</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s s--alt"><div class="wrap">
+  <div class="center"><span class="eyebrow">FAQ</span><h2>Quick answers</h2></div>
+  <div class="faq"><div>Does it cost anything? <span>+</span></div><div>I completed SAP. Can you help? <span>+</span></div><div>How fast will I hear back? <span>+</span></div><div>Do I need a résumé? <span>+</span></div></div>
+</div></section>
+
+<section class="end"><div class="wrap"><h2>Your next truck is one form away.</h2><p>60 seconds. No résumé. A real recruiter calls you, usually the same day.</p><a class="btn btn--o btn--lg" href="#">Start my application <svg class="icon"><use href="#i-arrow-right"/></svg></a></div></section>
+<footer>© 2026 Mile Wise Recruiting · Free for drivers · Privacy · Terms</footer>
+<div class="sticky"><a class="btn btn--o" href="#">Apply in 60 seconds</a><a class="btn" href="#" aria-label="Call"><svg class="icon"><use href="#i-phone"/></svg></a></div>
+<div class="concept-tag">Landing · Concept A · Form First</div>
+</body></html>
