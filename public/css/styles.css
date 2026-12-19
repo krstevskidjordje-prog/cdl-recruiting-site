@@ -1862,3 +1862,11 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .site-footer--mw .mark { --m: var(--heading); --l1: var(--heading); --l2: var(--accent); --d: #fff; --gap: var(--surface); }
 :root[data-palette="milewise"][data-theme="dark"] .btn--navy { --btn-bd: rgba(255,255,255,.45); }
 @media (prefers-color-scheme: dark) { :root[data-palette="milewise"]:not([data-theme="light"]) .btn--navy { --btn-bd: rgba(255,255,255,.45); } }
+/* Framing for the current photos */
+.mw-hero__photo img { object-position: 62% 50%; }
+.mw-fit__photo img { object-position: 50% 44%; }
+.mw-story__photo img { object-position: 72% 50%; }
+.mw-mission__media img { object-position: 50% 40%; }
+.mw-story__photo .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19,41,75,.35), transparent 40%); pointer-events: none; }
+.mw-story__play { left: 30%; top: 72%; }
+@media (max-width: 900px) { .mw-story__play { left: 22%; top: 62%; } }
