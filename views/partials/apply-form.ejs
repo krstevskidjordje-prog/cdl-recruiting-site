@@ -9,10 +9,10 @@
   <div class="form-card__head">
     <h2><%= locals.heading || 'Get matched in 60 seconds' %></h2>
     <p><%= locals.subheading || 'Tell us what you want. A recruiter will reach out with jobs that fit.' %></p>
+    <div class="progress" aria-hidden="true"><span data-step-label>Step 1 of 2</span><span class="progress__bar"><i data-step-bar></i></span></div>
   </div>
+  <div class="form-card__body">
   <% if (Object.keys(e).length) { %><div class="form-alert" role="alert">Please fix the highlighted fields below.</div><% } %>
-
-  <div class="progress" aria-hidden="true"><span data-step-label>Step 1 of 2</span><span class="progress__bar"><i data-step-bar></i></span></div>
 
   <% if (v.job_id) { %><input type="hidden" name="job_id" value="<%= v.job_id %>"><% } %>
   <% ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_path','referrer'].forEach(k => { %><input type="hidden" name="<%= k %>" value="<%= v[k] || '' %>" data-track="<%= k %>"><% }) %>
@@ -24,7 +24,7 @@
       <span class="label" id="lbl-pref">What kind of job do you want?</span>
       <div class="choices choices--3" role="radiogroup" aria-labelledby="lbl-pref">
         <% JOB_PREF.forEach(([k, l]) => { const [main, sub] = k === 'cpm' ? ['Company driver', 'Paid per mile (CPM)'] : k === 'ltp' ? ['Lease purchase', 'Own your truck (LTP)'] : ['Open to both', 'Show me everything']; %>
-        <label class="choice"><input type="radio" name="job_pref" value="<%= k %>" required <%= v.job_pref === k ? 'checked' : '' %>><span><%= main %><small><%= sub %></small></span></label>
+        <label class="choice"><input type="radio" name="job_pref" value="<%= k %>" required <%= v.job_pref === k ? 'checked' : '' %>><span><%- icon(k === 'cpm' ? 'truck' : k === 'ltp' ? 'briefcase' : 'route') %><%= main %><small><%= sub %></small></span></label>
         <% }) %>
       </div>
       <%- err('job_pref') %>
@@ -102,5 +102,6 @@
       <button type="submit" class="btn btn--primary btn--lg">Get matched now <%- icon('arrow-right') %></button>
     </div>
   </fieldset>
-  <p class="form-note"><%- icon('lock') %> Your info stays private. Never sold. 100% free.</p>
+  <p class="form-note"><span><%- icon('lock') %> Private</span><span><%- icon('check-circle') %> No fees</span><span><%- icon('clock') %> About 60 seconds</span></p>
+  </div>
 </form>

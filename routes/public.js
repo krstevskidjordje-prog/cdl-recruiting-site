@@ -58,10 +58,20 @@ router.get('/', (req, res) => {
   const equipmentCounts = Object.fromEntries(
     db.prepare('SELECT equipment, COUNT(*) AS n FROM jobs WHERE active = 1 GROUP BY equipment').all().map((r) => [r.equipment, r.n])
   );
+  // Hero badges come from real active jobs, never invented averages.
+  const active = db.prepare('SELECT * FROM jobs WHERE active = 1 ORDER BY featured DESC, created_at DESC').all();
+  const cpmJob = active.find((j) => j.job_type === 'cpm' && j.pay_unit === 'mile' && j.pay_min);
+  const homeJob = active.find((j) => /home (weekly|daily|weekends)/i.test(j.home_time)) || active[0];
+  const sapCount = active.filter((j) => j.sap_friendly).length;
+  const heroChips = [
+    cpmJob && { icon: 'dollar', big: formatPay(cpmJob).amount + ' / mile', small: cpmJob.route_type + ' ' + cpmJob.equipment.toLowerCase() + ' · hiring now' },
+    homeJob && { icon: 'home', big: homeJob.home_time, small: homeJob.route_type + ' ' + homeJob.equipment.toLowerCase() + ' · ' + homeJob.hiring_states.split(',').slice(0, 3).join(', ').replace('ALL', 'Nationwide') },
+    sapCount && { icon: 'refresh', big: sapCount + ' SAP-friendly ' + (sapCount === 1 ? 'job' : 'jobs'), small: 'Carriers that say yes' },
+  ].filter(Boolean);
   res.render('home', {
     title: `${config.siteName} | CDL-A Driver Recruiting for Drivers & Carriers`,
     description: 'Free CDL-A job matching for truck drivers and pre-screened drivers for carriers. Company (CPM) and lease-purchase jobs nationwide, including SAP-friendly carriers.',
-    jobs, jobCount, equipmentCounts, faqs: FAQS, testimonials: featuredTestimonials(3),
+    jobs, jobCount, equipmentCounts, heroChips, faqs: FAQS, testimonials: featuredTestimonials(3),
     jsonLd: [
       orgJsonLd(),
       {
@@ -78,7 +88,8 @@ function renderApply(res, { values = {}, errors = {}, status = 200 } = {}) {
   res.status(status).render('apply', {
     title: 'Apply Now: CDL-A Driver Jobs | ' + config.siteName,
     description: 'CDL-A drivers: tell us what you want and get matched with company and lease-purchase jobs. Free for drivers. Takes about 60 seconds.',
-    values, errors, job, tcpaText: TCPA_TEXT(), testimonials: featuredTestimonials(3),
+    values, errors, job, tcpaText: TCPA_TEXT(), testimonials: featuredTestimonials(3), faqs: FAQS,
+    hiring: db.prepare('SELECT * FROM jobs WHERE active = 1 ORDER BY featured DESC, created_at DESC LIMIT 3').all(),
   });
 }
 
