@@ -1,0 +1,44 @@
+<%# Photo slot. Params: slot (file name in public/img/photos), kind ('truck' | 'road' | 'person' | 'home'), label (what to shoot), alt, cls. %>
+<% const src = photoFile(slot); %>
+<% if (src) { %>
+<div class="photo <%= locals.cls || '' %>"><img src="<%= src %>" alt="<%= locals.alt || '' %>" loading="<%= locals.eager ? 'eager' : 'lazy' %>" decoding="async"></div>
+<% } else { %>
+<div class="photo photo--ph photo--<%= kind %> <%= locals.cls || '' %>" role="img" aria-label="Photo placeholder: <%= label %>">
+  <svg class="photo__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="sun-<%= slot %>" cx="0.72" cy="0.62" r="0.55"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".95"/><stop offset=".35" stop-color="#f08a3c" stop-opacity=".55"/><stop offset="1" stop-color="#f08a3c" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="300" fill="url(#sun-<%= slot %>)"/>
+    <path d="M0 214 L70 196 L130 206 L210 188 L290 202 L400 186 V300 H0Z" fill="#0d1d36" opacity=".55"/>
+    <% if (kind === 'road' || kind === 'truck') { %>
+    <path d="M150 300 L196 206 L206 206 L290 300Z" fill="#0a1628" opacity=".9"/>
+    <path d="M200 300 L201 206" stroke="#f3b066" stroke-width="2.2" stroke-dasharray="14 12" opacity=".8"/>
+    <% } %>
+    <% if (kind === 'truck') { %>
+    <g transform="translate(220 140) scale(.47)">
+    <g fill="#08111f">
+      <rect x="64" y="124" width="196" height="80" rx="2"/>
+      <rect x="64" y="200" width="300" height="9"/>
+      <rect x="300" y="112" width="5" height="30" rx="2"/>
+      <path d="M262 207 V140 Q262 133 269 133 H313 L328 165 H354 Q363 166 364 176 V207 Z"/>
+      <circle cx="88" cy="212" r="12"/><circle cx="114" cy="212" r="12"/><circle cx="280" cy="212" r="12"/><circle cx="306" cy="212" r="12"/><circle cx="346" cy="212" r="12"/>
+    </g>
+    <path d="M305 141 H313 L324 163 H305Z" fill="#f3b066" opacity=".35"/>
+    <rect x="356" y="184" width="9" height="6" rx="2" fill="#ffd9a0"/>
+    </g>
+    <% } else if (kind === 'person') { %>
+    <g fill="#08111f">
+      <path d="M232 300 c0-60 22-92 62-96 c40 4 62 36 62 96z"/>
+      <circle cx="294" cy="166" r="30"/>
+      <path d="M263 158 Q265 128 294 128 Q323 128 325 156 Z"/><path d="M318 152 Q342 149 352 158 Q336 162 318 159 Z"/>
+    </g>
+    <% } else if (kind === 'home') { %>
+    <g fill="#08111f">
+      <path d="M210 230 v-60 l50-38 l50 38 v60z"/>
+      <rect x="248" y="196" width="22" height="34" fill="#f3b066" opacity=".55"/>
+      <circle cx="160" cy="196" r="12"/><path d="M140 240 c0-24 8-36 20-36 c12 0 20 12 20 36z"/>
+      <circle cx="186" cy="210" r="8"/><path d="M174 240 c0-16 5-22 12-22 c7 0 12 6 12 22z"/>
+    </g>
+    <% } %>
+  </svg>
+  <span class="photo__label"><%- icon('image') %> Photo: <%= label %></span>
+</div>
+<% } %>

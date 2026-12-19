@@ -1,158 +1,159 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
-<main id="main">
+<main id="main" class="mw-home">
 
-  <!-- 1. Hero (Open Road): headline, driver and company entry points, live job badges -->
-  <section class="road-hero">
-    <%- include('partials/road-scene') %>
-    <div class="container road-hero__grid">
-      <div class="road-hero__copy">
-        <h1><span class="eyebrow">CDL-A truck driver recruiting</span> Find the road that <em>pays.</em></h1>
-        <p class="lead">Company (CPM) and lease-purchase jobs with the pay, miles and home time in writing. Free for drivers. SAP-friendly carriers welcome.</p>
-        <div class="entry-tiles">
-          <a class="entry-tile entry-tile--driver" href="/apply">
-            <small>I'm a driver</small><b>Find my next job</b><span>Apply in about 60 seconds</span><%- icon('arrow-right') %>
-          </a>
-          <a class="entry-tile entry-tile--company" href="/companies#hire">
-            <small>I'm hiring</small><b>Request drivers</b><span>Reply within 1 business day</span><%- icon('arrow-right') %>
-          </a>
+  <!-- 1. Hero: headline + driver and carrier entry points, slanted truck photo -->
+  <section class="mw-hero">
+    <div class="container mw-hero__grid">
+      <div class="mw-hero__copy">
+        <span class="mw-eyebrow">CDL-A truck driver recruiting</span>
+        <h1>Drive your career <span class="nowrap">forward.</span></h1>
+        <p class="mw-lead">Company and lease-purchase CDL-A jobs with the pay range, miles and home time up front. Apply once and a recruiter calls with jobs that fit. Free for drivers, SAP-friendly carriers included.</p>
+        <div class="mw-hero__actions">
+          <a class="btn btn--primary btn--lg" href="/apply">Find a job <%- icon('arrow-right') %></a>
+          <a class="mw-play" href="#stories"><span class="mw-play__btn"><%- icon('play') %></span>Watch driver stories</a>
         </div>
-        <div class="road-hero__proof">
-          <span class="initials" aria-hidden="true"><i>MW</i><i><%- icon('truck') %></i><i><%- icon('users') %></i></span>
-          <span><b><%= config.stats[0].value %> <%= config.stats[0].label.toLowerCase() %></b> with <%= config.stats[1].value %> <%= config.stats[1].label.toLowerCase() %></span>
-          <%- include('partials/review-badge') %>
-        </div>
+        <a class="mw-hire" href="/companies#hire"><span><b>Hiring CDL-A drivers?</b> Get pre-screened drivers for your lanes.</span> <span class="mw-hire__go">Request drivers <%- icon('arrow-right') %></span></a>
       </div>
     </div>
-    <div class="road-hero__chips" aria-label="Hiring now">
-      <% heroChips.forEach((c, i) => { %>
-      <a class="road-chip road-chip--<%= i + 1 %>" href="/jobs"><span class="road-chip__ic"><%- icon(c.icon) %></span><span><b><%= c.big %></b><%= c.small %></span></a>
-      <% }) %>
+    <div class="mw-hero__photo">
+      <%- include('partials/photo', { slot: 'hero-truck', kind: 'truck', label: 'tractor-trailer at sunset, front three-quarter view', alt: 'A tractor-trailer on the highway at sunset', eager: true }) %>
     </div>
   </section>
-  <div class="road-strip">
+
+  <!-- Icon strip -->
+  <div class="mw-strip">
     <div class="container">
-      <span><%- icon('check-circle') %> Pay ranges up front</span>
-      <span><%- icon('check-circle') %> A real recruiter, same day</span>
-      <span><%- icon('check-circle') %> Company &amp; lease purchase</span>
-      <span><%- icon('check-circle') %> SAP-friendly carriers</span>
+      <div><%- icon('dollar') %><span>Pay ranges<br>up front</span></div>
+      <div><%- icon('home') %><span>Flexible<br>home time</span></div>
+      <div><%- icon('phone') %><span>One recruiter,<br>start to finish</span></div>
+      <div><%- icon('shield') %><span>Carriers<br>we've vetted</span></div>
     </div>
   </div>
 
   <!-- 2. Open positions -->
-  <section class="section" id="positions">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <span class="eyebrow">Open positions</span>
-          <h2>Hiring now, coast to coast</h2>
+  <section class="mw-fit" id="positions">
+    <div class="mw-fit__intro">
+      <div class="mw-fit__photo">
+        <%- include('partials/photo', { slot: 'fit-road', kind: 'road', label: 'truck on an open highway at dusk', alt: 'A truck on an open highway at dusk' }) %>
+      </div>
+      <div class="container mw-fit__text-wrap">
+        <div class="mw-fit__text">
+          <span class="mw-eyebrow">Open positions</span>
+          <h2>Find the right fit</h2>
+          <p>From OTR to regional and local, company driver or lease purchase, we'll help you find a job that matches your life. These are examples of roles we're filling now; pay ranges depend on experience, and your recruiter confirms the numbers before you sign.</p>
+          <a class="mw-link" href="/jobs">Browse all <%= jobCount %> open positions <%- icon('arrow-right') %></a>
         </div>
-        <p class="section-head__aside">Examples of roles we're filling now, with pay ranges and home time. Save the ones you like. Browse all <%= jobCount %> <%= jobCount === 1 ? 'opening' : 'openings' %>.</p>
       </div>
-      <% const rigIcons = {
-        'Dry Van': '<path d="M10 14h106v44H10z"/><circle class="w" cx="90" cy="64" r="6"/><circle class="w" cx="104" cy="64" r="6"/>',
-        'Reefer': '<path d="M18 14h98v44H18zM6 20h12v26H6z"/><circle class="w" cx="90" cy="64" r="6"/><circle class="w" cx="104" cy="64" r="6"/>',
-        'Flatbed': '<path d="M6 50h116"/><path class="l" d="M24 32h34v18H24zM64 24h44v26H64z"/><circle class="w" cx="90" cy="62" r="6"/><circle class="w" cx="104" cy="62" r="6"/>',
-        'Tanker': '<rect x="8" y="16" width="112" height="38" rx="19"/><circle class="w" cx="90" cy="64" r="6"/><circle class="w" cx="104" cy="64" r="6"/>',
-      }; %>
-      <div class="rig-chips">
-        <a class="rig-chip is-all" href="/jobs"><svg viewBox="0 0 127 74" aria-hidden="true"><path d="M14 16h100v42H14z"/><circle class="w" cx="92" cy="64" r="6"/><circle class="w" cx="106" cy="64" r="6"/></svg><span>All jobs<small><%= jobCount %> open</small></span></a>
-        <% Object.entries(rigIcons).forEach(([eq, paths]) => { const n = equipmentCounts[eq] || 0; %>
-        <a class="rig-chip" href="/jobs?equipment=<%= encodeURIComponent(eq) %>"><svg viewBox="0 0 127 74" aria-hidden="true"><%- paths %></svg><span><%= eq %><small><%= n ? n + ' open' : 'Get alerts' %></small></span></a>
-        <% }) %>
+    </div>
+    <div class="container">
+      <div class="mw-filters" aria-label="Popular searches">
+        <a href="/jobs?type=cpm">Company driver</a>
+        <a href="/jobs?type=ltp">Lease purchase</a>
+        <a href="/sap-drivers">SAP-friendly</a>
+        <% Object.entries(equipmentCounts).filter(([, n]) => n).forEach(([eq, n]) => { %><a href="/jobs?equipment=<%= encodeURIComponent(eq) %>"><%= eq %> <small><%= n %></small></a><% }) %>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3 mw-jobs">
         <% jobs.forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %>
       </div>
-      <p class="center-cta"><a class="btn btn--primary btn--lg" href="/jobs">View all <%= jobCount %> open positions <%- icon('arrow-right') %></a></p>
+      <p class="mw-center"><a class="btn btn--primary btn--lg" href="/jobs">View all open positions <%- icon('arrow-right') %></a></p>
     </div>
   </section>
 
   <!-- 3. Testimonials -->
-  <% const lead = testimonials.find(t => t.media_type === 'video') || null; const quotes = testimonials.filter(t => t !== lead).slice(0, lead ? 2 : 3); %>
-  <section class="section band-dark on-dark">
+  <% const lead = testimonials.find(t => t.media_type === 'video') || testimonials[0]; const quotes = testimonials.filter(t => t !== lead).slice(0, 2); const yt = lead && youtubeEmbed(lead.media_url); %>
+  <section class="mw-story on-dark" id="stories">
+    <div class="mw-story__photo">
+      <% if (yt) { %>
+      <iframe src="<%= yt %>" title="Video testimonial from <%= lead.name %>" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <% } else { %>
+      <%- include('partials/photo', { slot: 'driver-story', kind: 'person', label: 'the driver in this story, by their truck', alt: lead ? lead.name : 'A Mile Wise driver' }) %>
+      <a class="mw-story__play" href="/testimonials" aria-label="Watch driver video stories"><%- icon('play') %></a>
+      <% } %>
+    </div>
     <div class="container">
-      <div class="section-head section-head--split">
-        <div><span class="eyebrow">Testimonials</span><h2>Drivers who found a better fit</h2></div>
-        <a class="btn btn--outline-light" href="/testimonials">More stories <%- icon('arrow-right') %></a>
-      </div>
-      <div class="story-grid<%= lead ? '' : ' story-grid--quotes' %>">
-        <% if (lead) { const yt = youtubeEmbed(lead.media_url); %>
-        <figure class="story-video<%= (youtubeEmbed(lead.media_url) || lead.media_url) ? ' story-video--media' : '' %>">
-          <% if (yt) { %><iframe src="<%= yt %>" title="Video testimonial from <%= lead.name %>" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          <% } else if (lead.media_url) { %><video src="<%= lead.media_url %>" <% if (lead.poster_url) { %>poster="<%= lead.poster_url %>"<% } %> controls preload="none" playsinline></video>
-          <% } else { %><span class="story-video__play" aria-hidden="true"><%- icon('play') %></span><span class="story-video__ph">Video testimonial placeholder</span><% } %>
-          <figcaption><blockquote><%= lead.quote %></blockquote><cite><%= lead.name %> · <%= lead.role %></cite></figcaption>
+      <div class="mw-story__main">
+        <span class="mw-eyebrow">Testimonials</span>
+        <% if (lead) { %>
+        <figure>
+          <svg class="mw-story__marks" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20C0 9 6 2 18 0l2 5C13 7 10 11 10 17h8v19zm28 0V20C28 9 34 2 46 0l2 5c-7 2-10 6-10 12h8v19z"/></svg>
+          <blockquote><%= lead.quote %></blockquote>
+          <figcaption>— <%= lead.name %>, <%= lead.role %></figcaption>
         </figure>
         <% } %>
-        <% quotes.forEach(t => { %>
-        <figure class="story-quote">
-          <div class="stars" aria-label="<%= t.rating %> out of 5 stars"><% for (let i = 0; i < (t.rating || 5); i++) { %><%- icon('star') %><% } %></div>
-          <blockquote><%= t.quote %></blockquote>
-          <figcaption><span class="story-quote__avatar" aria-hidden="true"><%= t.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() %></span><span><b><%= t.name %></b><small><%= t.role %></small></span></figcaption>
-        </figure>
-        <% }) %>
+        <div class="mw-story__more">
+          <% quotes.forEach(t => { %>
+          <figure><blockquote>“<%= t.quote %>”</blockquote><figcaption><b><%= t.name %></b> · <%= t.role %></figcaption></figure>
+          <% }) %>
+        </div>
+        <a class="mw-link mw-link--light" href="/testimonials">More driver and carrier stories <%- icon('arrow-right') %></a>
       </div>
     </div>
   </section>
 
   <!-- 4. Our mission -->
-  <section class="section">
-    <div class="container mission-a">
-      <div class="zero-card">
-        <%- include('partials/logo-mark') %>
-        <b>$0</b>
-        <span>What drivers pay us. Ever. Carriers cover our fee.</span>
-      </div>
+  <section class="mw-mission">
+    <div class="container mw-mission__grid">
       <div>
-        <span class="eyebrow">Our mission</span>
-        <h2>Every driver deserves the whole truth about a job before they take it.</h2>
-        <p class="lead">Real pay, real miles and real home time, in writing, before anyone signs. For carriers, that means drivers who knew what they signed up for, and who stay.</p>
-        <div class="value-chips">
-          <div><b>Transparency</b><small>No bait-and-switch</small></div>
-          <div><b>Driver first</b><small>Your must-haves lead</small></div>
-          <div><b>Second chances</b><small><a href="/sap-drivers">SAP drivers</a> welcome</small></div>
-        </div>
-        <a class="btn btn--lg" href="/about">More about us <%- icon('arrow-right') %></a>
+        <span class="mw-eyebrow">Our mission</span>
+        <h2>Every driver deserves the whole truth about a job.</h2>
+        <p class="mw-lead">Real pay, real miles and real home time, in writing, before anyone signs. For carriers, that means drivers who knew what they signed up for, and who stay.</p>
+        <ul class="mw-checks">
+          <li><%- icon('check') %>Pay range and miles confirmed before you sign</li>
+          <li><%- icon('check') %>Home time in writing</li>
+          <li><%- icon('check') %><span><a href="/sap-drivers">SAP drivers</a> welcome</span></li>
+          <li><%- icon('check') %>Always free for drivers</li>
+        </ul>
+        <a class="btn btn--navy btn--lg" href="/about">More about us <%- icon('arrow-right') %></a>
+      </div>
+      <div class="mw-mission__media">
+        <%- include('partials/photo', { slot: 'mission', kind: 'home', label: 'a driver at home with family', alt: 'A driver at home with their family' }) %>
+        <div class="mw-zero"><b>$0</b><span>What drivers pay us. Ever. Carriers cover our fee.</span></div>
       </div>
     </div>
   </section>
 
   <!-- 5. How it works -->
-  <section class="section section--alt" id="how-it-works">
+  <section class="mw-steps" id="how-it-works">
     <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">How it works</span>
-        <h2>Three steps to your next truck</h2>
+      <div class="mw-steps__head">
+        <h2>How it works</h2>
+        <p>A simple process. A clear path.</p>
       </div>
-      <div class="hiw-switch" role="tablist" aria-label="How it works for" data-hiw-tabs>
-        <button role="tab" id="tab-drivers" aria-controls="hiw-drivers" aria-selected="true"><%- icon('truck') %> For drivers</button>
-        <button role="tab" id="tab-companies" aria-controls="hiw-companies" aria-selected="false"><%- icon('users') %> For companies</button>
+      <div class="mw-tabs" role="tablist" aria-label="How it works for" data-hiw-tabs>
+        <button role="tab" id="tab-drivers" aria-controls="hiw-drivers" aria-selected="true">For drivers</button>
+        <button role="tab" id="tab-companies" aria-controls="hiw-companies" aria-selected="false">For companies</button>
       </div>
-      <div class="hiw-panel" id="hiw-drivers" role="tabpanel" aria-labelledby="tab-drivers">
-        <%- include('partials/hiw-steps', { audience: 'drivers' }) %>
+      <% const flows = {
+        drivers: { steps: [['Tell us about yourself', 'Share your CDL-A experience, home state, SAP status and job type. About 60 seconds.'], ['Get matched', 'We find openings that fit your pay, home time, lanes and equipment.'], ['Talk with a recruiter', 'A real person calls, usually the same business day, and walks you through your options.']], cta: ['/apply', 'Start your application'] },
+        companies: { steps: [['Tell us what you need', 'Seats to fill, lanes, equipment, pay, home time and hiring criteria.'], ['We source and screen', 'Every driver is screened against your requirements before you see them.'], ['Interview and hire', 'Talk only to qualified, interested drivers. We follow up through orientation.']], cta: ['/companies#hire', 'Request drivers'] },
+      }; %>
+      <% Object.entries(flows).forEach(([key, f]) => { %>
+      <div class="mw-steps__panel" id="hiw-<%= key %>" role="tabpanel" aria-labelledby="tab-<%= key %>">
+        <ol class="mw-steps__list">
+          <% f.steps.forEach(([h, p], i) => { %><li><span class="mw-num"><%= i + 1 %></span><h3><%= h %></h3><p><%= p %></p></li><% }) %>
+        </ol>
+        <p class="mw-center"><a class="btn btn--primary btn--lg" href="<%= f.cta[0] %>"><%= f.cta[1] %> <%- icon('arrow-right') %></a></p>
       </div>
-      <div class="hiw-panel" id="hiw-companies" role="tabpanel" aria-labelledby="tab-companies">
-        <%- include('partials/hiw-steps', { audience: 'companies' }) %>
-      </div>
+      <% }) %>
     </div>
   </section>
 
   <!-- 6. FAQ -->
-  <section class="section" id="faq">
-    <div class="container faq-layout">
-      <div class="faq-intro">
-        <span class="eyebrow">FAQ</span>
+  <section class="mw-faq" id="faq">
+    <div class="container mw-faq__grid">
+      <div class="mw-faq__intro">
+        <span class="mw-eyebrow">FAQ</span>
         <h2>Questions, answered</h2>
-        <p class="lead">The things drivers and carriers ask us most.</p>
-        <div class="call-card on-dark">
+        <p>The things drivers and carriers ask us most.</p>
+        <div class="mw-call on-dark">
           <small>Still have questions?</small>
-          <b><%= config.phone %></b>
-          <a class="btn btn--primary" href="<%= config.phoneHref %>"><%- icon('phone') %> Call a recruiter</a>
-          <a class="call-card__mail" href="mailto:<%= config.email %>"><%= config.email %></a>
+          <a class="mw-call__num" href="<%= config.phoneHref %>"><%- icon('phone') %><%= config.phone %></a>
+          <span>Drivers · Mon–Fri 7am–7pm CT</span>
+          <a class="mw-call__alt" href="<%= config.companyPhoneHref %>">Carriers: <%= config.companyPhone %></a>
         </div>
       </div>
-      <div>
+      <div class="mw-faq__list">
         <%- include('partials/faq-list', { faqs }) %>
       </div>
     </div>

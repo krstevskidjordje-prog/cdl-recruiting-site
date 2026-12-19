@@ -1,15 +1,5 @@
 <% const nav = [['/jobs','Open Positions'],['/about','About'],['/testimonials','Testimonials'],['/blog','Blog'],['/companies','For Companies']]; %>
-<div class="topbar">
-  <div class="container">
-    <span class="topbar__msg"><%- icon('shield') %> <b>Free for drivers.</b> <span class="long">We never charge a placement fee.</span></span>
-    <div class="topbar__right">
-      <a href="<%= config.phoneHref %>"><%- icon('phone') %> <span class="long">Drivers&nbsp;</span><b><%= config.phone %></b></a>
-      <a class="long" href="<%= config.companyPhoneHref %>">Carriers&nbsp;<b><%= config.companyPhone %></b></a>
-      <%- include('social') %>
-    </div>
-  </div>
-</div>
-<header class="site-header site-header--navy on-dark" data-header>
+<header class="site-header site-header--mw" data-header>
   <div class="container">
     <%- include('logo') %>
     <nav class="nav" aria-label="Main">
@@ -17,7 +7,7 @@
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><%- icon('sun', 'i-sun') %><%- icon('moon', 'i-moon') %></button>
-      <a class="btn btn--outline-light btn--hire-header" href="/companies#hire">Hire drivers</a>
+      <a class="btn btn--outline btn--hire-header" href="/companies#hire">Hire drivers</a>
       <a class="btn btn--primary btn--apply-header" href="/apply">Apply now <%- icon('arrow-right') %></a>
       <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><%- icon('menu') %></button>
     </div>

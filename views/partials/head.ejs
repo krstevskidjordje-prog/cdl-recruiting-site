@@ -6,7 +6,7 @@
 <title><%= title || config.siteName %></title>
 <% if (description) { %><meta name="description" content="<%= description %>"><% } %>
 <link rel="canonical" href="<%= canonical %>">
-<meta name="theme-color" content="<%= palette === 'blue' ? '#0b1a33' : palette === 'navy-orange' ? '#17365d' : '#0b2d56' %>">
+<meta name="theme-color" content="<%= palette === 'blue' ? '#0b1a33' : palette === 'navy-orange' ? '#17365d' : '#ffffff' %>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<%= config.siteName %>">
 <meta property="og:title" content="<%= title || config.siteName %>">
@@ -19,7 +19,7 @@
 <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 <%- include('tracking') %>
 <% if (jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script><% } %>
