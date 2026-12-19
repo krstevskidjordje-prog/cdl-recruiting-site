@@ -15,7 +15,7 @@
   <% if (Object.keys(e).length) { %><div class="form-alert" role="alert">Please fix the highlighted fields below.</div><% } %>
 
   <% if (v.job_id) { %><input type="hidden" name="job_id" value="<%= v.job_id %>"><% } %>
-  <% ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_path','referrer'].forEach(k => { %><input type="hidden" name="<%= k %>" value="<%= v[k] || '' %>" data-track="<%= k %>"><% }) %>
+  <% ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_path','referrer','applied_from'].forEach(k => { %><input type="hidden" name="<%= k %>" value="<%= v[k] || '' %>" data-track="<%= k %>"><% }) %>
   <input type="hidden" name="jobs_interested" value="" data-jobs-interested>
   <input type="hidden" name="jobs_viewed" value="" data-jobs-viewed>
   <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

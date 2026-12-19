@@ -12,7 +12,8 @@
       <dt>SAP status</dt><dd><%= label(SAP_STATUS, app.sap_status) %></dd>
       <dt>Job type</dt><dd><%= label(JOB_PREF, app.job_pref) %></dd>
       <dt>Applied from</dt><dd><% if (app.job_slug) { %><a href="/jobs/<%= app.job_slug %>" target="_blank"><%= app.job_title %></a> (job page)<% } else { %>General application<% } %></dd>
-      <dt>Interested in</dt><dd><% if (interested.length) { %><% interested.forEach((j, i) => { %><%= i ? ', ' : '' %><a href="/jobs/<%= j.slug %>" target="_blank"><%= j.title %></a><% if (!j.active) { %> (hidden)<% } %><% }) %><% } else { %><span style="color:var(--muted);font-weight:400">None saved</span><% } %></dd>
+      <dt>Interested in</dt><dd><% if (interested.length) { %><% interested.forEach((j, i) => { %><%= i ? ', ' : '' %><a href="/jobs/<%= j.slug %>" target="_blank"><%= j.title %></a><% if (!j.active) { %> (hidden)<% } %><% if (j.top_pay_note) { %><span style="display:block;font-weight:400;font-size:13px;color:var(--muted);margin:2px 0 6px"><%= j.top_pay_note %></span><% } %><% }) %><% } else { %><span style="color:var(--muted);font-weight:400">None saved</span><% } %></dd>
+      <dt>Applied from</dt><dd><%= app.applied_from || '/apply (direct)' %></dd>
       <dt>Also viewed</dt><dd><% if (viewed.length) { %><% viewed.forEach((j, i) => { %><%= i ? ', ' : '' %><a href="/jobs/<%= j.slug %>" target="_blank"><%= j.title %></a><% }) %><% } else { %><span style="color:var(--muted);font-weight:400">None</span><% } %></dd>
       <dt>Call/text consent</dt><dd><%= app.tcpa_consent ? 'Yes' : 'No' %></dd>
       <% if (app.consent_text) { %><dt>Consent wording</dt><dd style="font-weight:400;font-size:13px;color:var(--muted)"><%= app.consent_text %></dd><% } %>

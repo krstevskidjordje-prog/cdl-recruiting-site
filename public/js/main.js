@@ -58,6 +58,11 @@
     else if (params.get('gclid')) store.sset('utm_source', 'google');
     else if (params.get('rdt_cid')) store.sset('utm_source', 'reddit');
   }
+  // Which page the driver applied from: the form's own page, or (on /apply) the page they came from.
+  if (!/^\/(apply|thank-you)/.test(location.pathname)) store.sset('last_page', location.pathname);
+  $$('[data-track="applied_from"]').forEach(function (input) {
+    input.value = /^\/apply/.test(location.pathname) ? (store.sget('last_page') || '') : location.pathname;
+  });
   $$('[data-track]').forEach(function (input) {
     if (!input.value) input.value = store.sget(input.getAttribute('data-track')) || '';
   });
@@ -344,7 +349,7 @@
       var on = ids.indexOf(b.getAttribute('data-job-id')) > -1;
       b.setAttribute('aria-pressed', String(on));
       var label = b.querySelector('span');
-      if (label) label.textContent = on ? 'Saved' : 'Interested';
+      if (label) label.textContent = on ? (b.getAttribute('data-on') || 'Saved') : (b.getAttribute('data-off') || 'Interested');
     });
     var dock = $('[data-interest-dock]');
     if (dock) {

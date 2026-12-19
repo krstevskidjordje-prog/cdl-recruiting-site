@@ -123,7 +123,7 @@ function validateApplication(body) {
     jobs_interested: idList(body.jobs_interested),
     jobs_viewed: idList(body.jobs_viewed),
   };
-  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_path', 'referrer']) {
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_path', 'referrer', 'applied_from']) {
     v[k] = clean(body[k], 300);
   }
   const e = {};
@@ -148,9 +148,9 @@ router.post('/apply', formLimiter, async (req, res) => {
 
   const info = db.prepare(`INSERT INTO applications
     (first_name,last_name,phone,email,contact_method,state,experience,sap_status,job_pref,job_id,tcpa_consent,consent_text,
-     jobs_interested,jobs_viewed,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_path,referrer,ip,user_agent)
+     jobs_interested,jobs_viewed,applied_from,utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_path,referrer,ip,user_agent)
     VALUES (:first_name,:last_name,:phone,:email,:contact_method,:state,:experience,:sap_status,:job_pref,:job_id,:tcpa_consent,:consent_text,
-     :jobs_interested,:jobs_viewed,:utm_source,:utm_medium,:utm_campaign,:utm_content,:utm_term,:landing_path,:referrer,:ip,:user_agent)`).run({
+     :jobs_interested,:jobs_viewed,:applied_from,:utm_source,:utm_medium,:utm_campaign,:utm_content,:utm_term,:landing_path,:referrer,:ip,:user_agent)`).run({
     ...v,
     consent_text: v.tcpa_consent ? TCPA_TEXT() : null,
     ip: req.ip,
@@ -169,6 +169,7 @@ router.post('/apply', formLimiter, async (req, res) => {
     ['Job type', C.label(C.JOB_PREF, v.job_pref)],
     ['Applied from job page', job ? job.title : 'General application'],
     ['Interested in', jobTitles(v.jobs_interested).map((j) => j.title).join('; ') || 'None saved'],
+    ['Applied from', v.applied_from || '/apply (direct)'],
     ['Also viewed', jobTitles(v.jobs_viewed).map((j) => j.title).join('; ') || 'None'],
     ['Text/call consent', v.tcpa_consent ? 'Yes' : 'No'],
     ['Source', [v.utm_source, v.utm_medium, v.utm_campaign].filter(Boolean).join(' / ') || 'Direct'],

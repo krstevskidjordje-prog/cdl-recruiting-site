@@ -91,6 +91,7 @@ router.get('/', (req, res) => {
     },
     recent: db.prepare('SELECT a.*, j.title AS job_title FROM applications a LEFT JOIN jobs j ON j.id = a.job_id ORDER BY a.id DESC LIMIT 8').all(),
     sources: db.prepare("SELECT COALESCE(NULLIF(utm_source,''),'direct') AS src, COUNT(*) n FROM applications WHERE created_at >= datetime('now','-30 days') GROUP BY src ORDER BY n DESC LIMIT 6").all(),
+    pages: db.prepare(`SELECT CASE WHEN applied_from LIKE '/jobs/%' THEN 'A job page' WHEN applied_from = '/jobs' THEN 'Jobs board' WHEN applied_from IN ('', '/apply') THEN 'Ads landing page (direct)' WHEN applied_from = '/' THEN 'Home page' WHEN applied_from LIKE '/cdl-jobs%' THEN 'State job pages' ELSE applied_from END AS page, COUNT(*) n FROM applications WHERE created_at >= datetime('now','-30 days') GROUP BY page ORDER BY n DESC LIMIT 8`).all(),
   });
 });
 
@@ -118,7 +119,7 @@ router.get('/applications', (req, res) => {
 router.get('/applications.csv', (req, res) => {
   const { sql, params } = appQuery(req.query);
   const rows = db.prepare(sql).all(params);
-  const cols = ['id', 'created_at', 'first_name', 'last_name', 'phone', 'email', 'contact_method', 'state', 'experience', 'sap_status', 'job_pref', 'job_title', 'jobs_interested', 'jobs_viewed', 'tcpa_consent', 'status', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'notes'];
+  const cols = ['id', 'created_at', 'first_name', 'last_name', 'phone', 'email', 'contact_method', 'state', 'experience', 'sap_status', 'job_pref', 'job_title', 'jobs_interested', 'jobs_viewed', 'applied_from', 'tcpa_consent', 'status', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'notes'];
   const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n');
   res.attachment(`applications-${new Date().toISOString().slice(0, 10)}.csv`).type('text/csv').send(csv);
 });
@@ -126,7 +127,7 @@ router.get('/applications.csv', (req, res) => {
 router.get('/applications/:id', (req, res, next) => {
   const app = db.prepare('SELECT a.*, j.title AS job_title, j.slug AS job_slug FROM applications a LEFT JOIN jobs j ON j.id = a.job_id WHERE a.id = ?').get(req.params.id);
   if (!app) return next();
-  const titles = (ids) => (ids ? db.prepare(`SELECT id, slug, title, active FROM jobs WHERE id IN (${ids.split(',').map(Number).filter(Boolean).join(',') || 0})`).all() : []);
+  const titles = (ids) => (ids ? db.prepare(`SELECT id, slug, title, active, top_pay_note, experience_min FROM jobs WHERE id IN (${ids.split(',').map(Number).filter(Boolean).join(',') || 0})`).all() : []);
   res.render('admin/application', { title: `${app.first_name} ${app.last_name}`, app, interested: titles(app.jobs_interested), viewed: titles(app.jobs_viewed), statuses: APP_STATUSES });
 });
 
@@ -193,6 +194,7 @@ function jobFromBody(b, id) {
     pay_max: num(b.pay_max),
     pay_unit: C.PAY_UNITS.some(([k]) => k === b.pay_unit) ? b.pay_unit : 'mile',
     pay_note: str(b.pay_note, 120),
+    top_pay_note: str(b.top_pay_note, 200),
     experience_min: str(b.experience_min, 60),
     sap_friendly: b.sap_friendly ? 1 : 0,
     highlights: str(b.highlights, 3000),
@@ -203,7 +205,7 @@ function jobFromBody(b, id) {
   };
 }
 
-const JOB_COLS = ['title', 'slug', 'job_type', 'route_type', 'equipment', 'home_time', 'hiring_area', 'hiring_states', 'pay_min', 'pay_max', 'pay_unit', 'pay_note', 'experience_min', 'sap_friendly', 'highlights', 'requirements', 'description', 'featured', 'active'];
+const JOB_COLS = ['title', 'slug', 'job_type', 'route_type', 'equipment', 'home_time', 'hiring_area', 'hiring_states', 'pay_min', 'pay_max', 'pay_unit', 'pay_note', 'top_pay_note', 'experience_min', 'sap_friendly', 'highlights', 'requirements', 'description', 'featured', 'active'];
 
 router.get('/jobs', (req, res) => {
   const jobs = db.prepare('SELECT j.*, (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS apps FROM jobs j ORDER BY j.active DESC, j.featured DESC, j.created_at DESC').all();

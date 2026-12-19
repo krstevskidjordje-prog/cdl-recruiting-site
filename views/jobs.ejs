@@ -6,11 +6,12 @@
     <div class="container">
       <span class="eyebrow">Job board</span>
       <h1>CDL-A jobs that fit your life</h1>
-      <p class="lead">Examples of company (CPM) and lease-purchase roles we're filling now. Tap <b>Interested</b> on any that catch your eye, then apply once. Your recruiter confirms details and often has better fits that never get posted.</p>
+      <p class="lead">A sample of the company (CPM) and lease-purchase roles we're filling now. Pay depends on your experience and record. Tap <b>I'm interested</b> on any that catch your eye, then apply once: your recruiter tells you what you qualify for and often has better fits that never get posted.</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
+    <div class="container"><%- include('partials/apply-pitch', { compact: true }) %></div>
     <div class="container board">
       <form class="card filters" method="get" action="/jobs" data-filters id="filters">
         <h2>Filter jobs <% if (anyFilter) { %><a href="/jobs">Clear all</a><% } %></h2>

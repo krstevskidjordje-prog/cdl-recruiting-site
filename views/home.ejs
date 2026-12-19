@@ -8,9 +8,9 @@
       <div class="mw-hero__copy">
         <span class="mw-eyebrow">CDL-A truck driver recruiting</span>
         <h1>Drive your career <span class="nowrap">forward.</span></h1>
-        <p class="mw-lead">Company and lease-purchase CDL-A jobs with the pay range, miles and home time up front. Apply once and a recruiter calls with jobs that fit. Free for drivers, SAP-friendly carriers included.</p>
+        <p class="mw-lead"><b class="mw-lead__lead">Tell us what you want. We'll find the job.</b> Apply once and a recruiter calls with company and lease-purchase CDL-A jobs you qualify for, with the pay, miles and home time up front. Free for drivers, SAP-friendly carriers included.</p>
         <div class="mw-hero__actions">
-          <a class="btn btn--primary btn--lg" href="/apply">Find a job <%- icon('arrow-right') %></a>
+          <a class="btn btn--primary btn--lg" href="/apply">Get matched in 60 seconds <%- icon('arrow-right') %></a>
           <a class="mw-play" href="#stories"><span class="mw-play__btn"><%- icon('play') %></span>Watch driver stories</a>
         </div>
         <a class="mw-hire" href="/companies#hire"><span><b>Hiring CDL-A drivers?</b> Get pre-screened drivers for your lanes.</span> <span class="mw-hire__go">Request drivers <%- icon('arrow-right') %></span></a>
@@ -41,12 +41,13 @@
         <div class="mw-fit__text">
           <span class="mw-eyebrow">Open positions</span>
           <h2>Find the right fit</h2>
-          <p>From OTR to regional and local, company driver or lease purchase, we'll help you find a job that matches your life. These are examples of roles we're filling now; pay ranges depend on experience, and your recruiter confirms the numbers before you sign.</p>
-          <a class="mw-link" href="/jobs">Browse all <%= jobCount %> open positions <%- icon('arrow-right') %></a>
+          <p>From OTR to regional and local, company driver or lease purchase. Below is a sample of this week's openings. Pay depends on your experience and driving record, so apply once and your recruiter will tell you exactly what you qualify for, including jobs that aren't listed here.</p>
         </div>
       </div>
     </div>
     <div class="container">
+      <%- include('partials/apply-pitch') %>
+      <h3 class="mw-sample">A sample of what we're hiring for this week</h3>
       <div class="mw-filters" aria-label="Popular searches">
         <a href="/jobs?type=cpm">Company driver</a>
         <a href="/jobs?type=ltp">Lease purchase</a>
@@ -56,7 +57,7 @@
       <div class="grid grid-3 mw-jobs">
         <% jobs.forEach(job => { %><%- include('partials/job-card', { job }) %><% }) %>
       </div>
-      <p class="mw-center"><a class="btn btn--primary btn--lg" href="/jobs">View all open positions <%- icon('arrow-right') %></a></p>
+      <p class="mw-center mw-center--two"><a class="btn btn--primary btn--lg" href="/apply">Get matched in 60 seconds <%- icon('arrow-right') %></a><a class="btn btn--outline btn--lg" href="/jobs">Browse all <%= jobCount %> examples</a></p>
     </div>
   </section>
 

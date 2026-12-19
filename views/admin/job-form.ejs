@@ -30,6 +30,7 @@
       <div class="field-row">
         <div class="field"><label for="pay_unit">Pay unit</label><select id="pay_unit" name="pay_unit"><% PAY_UNITS.forEach(([k, l]) => { %><option value="<%= k %>" <%= j.pay_unit === k ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
         <div class="field"><label for="pay_note">Pay note</label><input id="pay_note" name="pay_note" type="text" value="<%= j.pay_note || '' %>" placeholder="Avg. $1,650–$1,900/week"></div>
+        <div class="field" style="grid-column:1/-1"><label for="top_pay_note">Who earns the top of the range</label><input id="top_pay_note" name="top_pay_note" type="text" maxlength="200" value="<%= j.top_pay_note || '' %>" placeholder="Top of range: 2+ years and a clean record. Newer drivers start near the low end."><small style="color:var(--muted)">Shown on the job card so drivers know where they'd land before the call.</small></div>
       </div>
     </div>
     <div class="card">

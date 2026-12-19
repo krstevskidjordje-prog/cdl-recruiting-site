@@ -3,16 +3,19 @@
   <div class="jcard__top">
     <span class="badge <%= job.job_type === 'ltp' ? 'badge--amber' : 'badge--blue' %>"><%- icon(job.job_type === 'ltp' ? 'briefcase' : 'truck') %><%= job.job_type === 'ltp' ? 'Lease purchase' : 'Company · CPM' %></span>
     <% if (job.sap_friendly) { %><span class="badge badge--green"><%- icon('refresh') %>SAP-friendly</span><% } %>
-    <button type="button" class="interest-btn" data-interest data-job-id="<%= job.id %>" data-job-title="<%= job.title %>" aria-pressed="false" aria-label="Save <%= job.title %> to my interested jobs"><%- icon('heart') %><span>Interested</span></button>
   </div>
   <h3><a href="/jobs/<%= job.slug %>"><%= job.title %></a></h3>
-  <p class="jcard__area"><%= job.hiring_area %> · <%= ago(job.created_at) %></p>
+  <p class="jcard__area"><span class="jcard__example">Example role</span> <%= job.hiring_area %> · <%= ago(job.created_at) %></p>
   <div class="jcard__pay"><small>Pay range · depends on experience</small><b><%= pay.amount %></b><span><%= pay.unit %><% if (job.pay_note) { %> · <%= job.pay_note %><% } %></span></div>
+  <% if (job.top_pay_note) { %><p class="jcard__qual"><%- icon('award') %><span><%= job.top_pay_note %></span></p><% } %>
   <dl class="jcard__facts">
     <div><dt>Home time</dt><dd><%= job.home_time %></dd></div>
     <div><dt>Route</dt><dd><%= job.route_type %></dd></div>
     <div><dt>Equipment</dt><dd><%= job.equipment %></dd></div>
     <div><dt>Experience</dt><dd><%= job.experience_min %></dd></div>
   </dl>
-  <div class="jcard__go">See details <%- icon('arrow-right') %></div>
+  <div class="jcard__actions">
+    <button type="button" class="jcard__interest" data-interest data-job-id="<%= job.id %>" data-job-title="<%= job.title %>" data-off="I'm interested" data-on="Saved to my application" aria-pressed="false" aria-label="Save <%= job.title %> to my application"><%- icon('heart') %><span>I'm interested</span></button>
+    <a class="jcard__details" href="/jobs/<%= job.slug %>">Details <%- icon('arrow-right') %></a>
+  </div>
 </article>

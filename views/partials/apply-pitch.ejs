@@ -1,0 +1,27 @@
+<%# Why applying beats browsing. Param: compact (bool) %>
+<div class="pitch<%= locals.compact ? ' pitch--compact' : '' %>">
+  <div class="pitch__head">
+    <h3>The fastest way to a better job: tell us what you want.</h3>
+    <p>The jobs below are a sample. Apply once and a recruiter matches you with every carrier we work with, and calls with what <em>you</em> qualify for.</p>
+  </div>
+  <div class="pitch__cols">
+    <div class="pitch__col pitch__col--browse">
+      <span class="pitch__tag">Browsing listings</span>
+      <ul>
+        <li><%- icon('close') %>A handful of posted jobs</li>
+        <li><%- icon('close') %>Top pay you might not qualify for yet</li>
+        <li><%- icon('close') %>Applying carrier by carrier</li>
+      </ul>
+    </div>
+    <div class="pitch__col pitch__col--apply">
+      <span class="pitch__tag">Applying once</span>
+      <ul>
+        <li><%- icon('check') %>Matched against every carrier we work with, including openings we don't post</li>
+        <li><%- icon('check') %>Real numbers for your experience and record</li>
+        <li><%- icon('check') %>One application, one recruiter, one call</li>
+      </ul>
+      <a class="btn btn--primary" href="/apply">Get matched in 60 seconds <%- icon('arrow-right') %></a>
+    </div>
+  </div>
+  <p class="pitch__note"><%- icon('heart') %><span>See one you like? Tap <b>I'm interested</b>. It goes with your application, and picking a job doesn't lock you in.</span></p>
+</div>

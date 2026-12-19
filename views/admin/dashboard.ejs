@@ -28,6 +28,12 @@
       <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span><%= s.src %></span><span><%= s.n %></span></div>
       <div style="height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:<%= Math.round(s.n / max * 100) %>%;background:var(--accent)"></i></div></div>
     <% }) %>
+    <h2 style="margin-top:28px">Applications by page (30 days)</h2>
+    <% if (!pages.length) { %><p class="muted" style="color:var(--muted)">Shows whether drivers apply from the jobs board, a job page, the home page or the ads landing page.</p><% } %>
+    <% const pmax = Math.max(1, ...pages.map(s => s.n)); pages.forEach(s => { %>
+      <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span><%= s.page %></span><span><%= s.n %></span></div>
+      <div style="height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:<%= Math.round(s.n / pmax * 100) %>%;background:var(--navy)"></i></div></div>
+    <% }) %>
   </div>
 </div>
 <%- include('_bottom') %>
